@@ -11,7 +11,7 @@ theory = "\n".join(rd(f"t_{b}.html") for b in ["fund", "ggp", "dist", "red", "ge
 out = rd("shell.html")
 for k, v in {"STYLE": rd("style.css"), "THEORY": theory, "APP": rd("app.js"), "BANK": js_json(json.load(open("bank.json"))),
              "ENGINE": rd("engine.js"), "LABS": js_json(labs.LABS), "DATA": js_json(data),
-             "HELPERS": rd("lab_helpers.R").replace("</", "<\\/"), "LABJS": rd("lab.js")}.items():
+             "HELPERS": rd("lab_helpers.R").replace("</", "<\\/"), "EDITOR": rd("editor.js"), "LABJS": rd("lab.js")}.items():
     out = out.replace("{{" + k + "}}", v, 1)
 assert "{{" not in out.replace("{{", "", 0) or True
 open("../index.html", "w", encoding="utf-8").write(out)
