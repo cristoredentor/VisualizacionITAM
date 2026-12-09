@@ -1,0 +1,167 @@
+<section class="panel" id="p-geo" role="tabpanel" aria-labelledby="tab-geo" data-block="geo">
+  <div class="layout"><nav class="toc" aria-label="Conceptos geoespaciales"></nav><div class="content"><div class="toc-mobile"></div>
+<h2 class="block-title">Datos geoespaciales: sf, coropletas y Leaflet</h2>
+<p class="block-intro">Fuente: prácticas 4 «Vector» (tornados de Oklahoma) y 5 «Raster», la guía del Segundo Parcial, presentación 8 «Leaflet» y el Tercer Parcial (P3#2–P3#4). En el final, la <b>pregunta 5</b> es una coropleta de penetración de internet por entidad con <code>st_read</code> + <code>left_join</code> + <code>geom_sf</code>.</p>
+
+<article class="concept" id="c-geo-vector" data-level="1" data-minutes="35">
+  <header>
+    <h3>Vector con sf: st_read, geom_sf, joins y centroides</h3>
+    <span class="badge lvl1">Nivel 1 · Imp 9</span>
+    <span class="badge time">35 min</span>
+    <label class="done"><input type="checkbox" data-track="c-geo-vector"> Dominado</label>
+  </header>
+  <p class="tldr"><strong>En una frase:</strong> un objeto <b>sf</b> es un data frame con una columna <code>geometry</code> (puntos, líneas o polígonos); se lee con <code>st_read()</code>, se une a datos con <code>left_join</code> (por atributo) o <code>st_join</code> (por ubicación) y se dibuja con <code>geom_sf()</code>, una capa por dataset.</p>
+  <ol class="steps">
+    <li><b>Vector vs raster</b>: vector = geometrías discretas (POINT, LINESTRING, POLYGON, MULTIPOLYGON) con atributos; raster = malla de celdas (píxeles) con un valor continuo (temperatura).</li>
+    <li>Leer: <code>mx &lt;- st_read("MapaMexico.geojson")</code>. Un <b>shapefile</b> son varios archivos (.shp, .dbf, .prj, .shx) con el mismo nombre en la misma carpeta; lees el .shp.</li>
+    <li>Inspeccionar: <code>class(mx)</code> → «sf data.frame»; <code>st_geometry_type(mx)</code>; <code>head(mx)</code>; <code>st_crs(mx)</code>.</li>
+    <li>Unir datos tabulares: <code>mapa &lt;- mx %&gt;% left_join(df5, by = c("ENTIDAD" = "ENTIDAD"))</code>. Pon el objeto sf <b>a la izquierda</b> para conservar la clase sf.</li>
+    <li>Graficar capas: <code>ggplot() + geom_sf(data = condados, fill = NA) + geom_sf(data = puntos, color = "red")</code>. Quitar coordenadas: <code>coord_sf(datum = NA) + theme_void()</code>.</li>
+    <li>Operaciones: <code>st_join(puntos, condados)</code> (qué condado contiene cada punto), <code>st_drop_geometry()</code> (pasar a data frame para contar), <code>st_area()</code>, <code>st_centroid()</code> (punto central para burbujas sobre el mapa).</li>
+  </ol>
+  <details class="why"><summary>¿Por qué sf?</summary><p>sf («simple features») guarda la geometría como una columna más, así que todos los verbos de dplyr funcionan (filter, mutate, group_by + summarise une geometrías) y ggplot la entiende con <code>geom_sf</code> sin convertir a coordenadas. Contar tornados por condado: <code>st_join</code> → <code>st_drop_geometry</code> → <code>group_by(GEOID) %&gt;% summarise(n = n())</code> → <code>left_join</code> al mapa y reemplazar NA por 0.</p></details>
+  <ul class="traps">
+    <li>Si las llaves no coinciden exactamente (mayúsculas, acentos: «MEXICO» vs «México»), el join deja NA y esos estados salen grises. Revisa con <code>anti_join</code> o <code>setdiff()</code>.</li>
+    <li><code>left_join(df, mapa)</code> (data frame a la izquierda) pierde la clase sf y <code>geom_sf</code> falla.</li>
+    <li>Cada capa con datos distintos lleva su propio <code>data =</code> en <code>geom_sf</code>.</li>
+  </ul>
+  <details class="model"><summary>Código modelo (guía 2.º parcial: burbujas en centroides)</summary><pre class="code">centroides &lt;- puntos %&gt;% group_by(comunidad) %&gt;%
+  summarise(n = n()) %&gt;% st_centroid()
+ggplot(espana) +
+  geom_sf(fill = "#E8C547", color = "grey30") +
+  geom_sf(data = centroides, aes(size = n), shape = 21,
+          fill = "#E67E22", color = "white", alpha = 0.7) +
+  scale_radius(range = c(5, 20), name = "Conteo") +
+  theme_void()</pre></details>
+  <div class="exam">Preguntas: <span class="qref">F#P5</span> <span class="qref">Pr4 preguntas 1–8</span> <span class="qref">P2 guía 3</span></div>
+  <details class="check"><summary>Ponte a prueba</summary><ol><li>¿Qué diferencia hay entre left_join y st_join?</li><li>¿Para qué sirve st_drop_geometry antes de contar?</li></ol></details>
+</article>
+
+<article class="concept" id="c-geo-crs" data-level="1" data-minutes="15">
+  <header>
+    <h3>CRS, datum y EPSG 4326</h3>
+    <span class="badge lvl1">Nivel 1 · Imp 7</span>
+    <span class="badge time">15 min</span>
+    <label class="done"><input type="checkbox" data-track="c-geo-crs"> Dominado</label>
+  </header>
+  <p class="tldr"><strong>En una frase:</strong> el <b>CRS</b> (sistema de referencia de coordenadas) dice cómo se interpretan las coordenadas (datum + proyección); todas las capas de un mapa deben compartirlo (<code>st_crs(a) == st_crs(b)</code>) y si no, se reproyecta con <code>st_transform()</code>; Leaflet exige <b>WGS84, EPSG:4326</b> (longitud/latitud).</p>
+  <ol class="steps">
+    <li>Ver: <code>st_crs(mx)</code> → nombre, datum (WGS 84, NAD83…) y código EPSG.</li>
+    <li>Comparar: <code>st_crs(np) == st_crs(espana)</code>.</li>
+    <li>Reproyectar: <code>np &lt;- st_transform(np, st_crs(espana))</code> o <code>st_transform(x, crs = 4326)</code>.</li>
+    <li>Raster: <code>crs(lst)</code> (terra) y <code>project()</code> para reproyectar.</li>
+  </ol>
+  <details class="why"><summary>¿Por qué importa?</summary><p>La Tierra es casi un elipsoide; el datum fija ese modelo y la proyección lo aplana. Si una capa está en metros (UTM) y otra en grados, quedan en lugares distintos o una no aparece. ggplot con <code>geom_sf</code> reproyecta al CRS de la primera capa, pero las operaciones espaciales (<code>st_join</code>, intersecciones) sí fallan si no coinciden.</p></details>
+  <ul class="traps">
+    <li>Longitud va primero (x) y latitud después (y): en Leaflet <code>setView(lng = 138.1, lat = 38.1, zoom = 5)</code>.</li>
+    <li><code>st_area()</code> en grados da resultados en m² solo si sf usa geometría esférica (s2); con <code>sf_use_s2(FALSE)</code> cuidado.</li>
+  </ul>
+  <details class="model"><summary>Respuesta modelo de examen</summary><p>El CRS define cómo las coordenadas de un objeto espacial se relacionan con posiciones en la Tierra: incluye el datum (el modelo del elipsoide, por ejemplo WGS 84) y la proyección o unidades (grados de longitud/latitud o metros). Para combinar capas en un mapa deben tener el mismo CRS; se verifica con st_crs() y se reproyecta con st_transform(). Leaflet requiere WGS84 (EPSG:4326), así que antes de usarlo se aplica st_transform(datos, crs = 4326).</p></details>
+  <div class="exam">Preguntas: <span class="qref">Pr4 pregunta 3</span> <span class="qref">P2 guía 3</span> <span class="qref">Pres.8 lám. 11</span></div>
+  <details class="check"><summary>Ponte a prueba</summary><ol><li>¿Qué EPSG necesita Leaflet?</li><li>¿Qué función reproyecta un objeto sf?</li></ol></details>
+</article>
+
+<article class="concept" id="c-geo-coropleta" data-level="1" data-minutes="35">
+  <header>
+    <h3>Coropletas: normalizar, clasificar y elegir la escala</h3>
+    <span class="badge lvl1">Nivel 1 · Imp 10</span>
+    <span class="badge time">35 min</span>
+    <label class="done"><input type="checkbox" data-track="c-geo-coropleta"> Dominado</label>
+  </header>
+  <p class="tldr"><strong>En una frase:</strong> una coropleta colorea cada región según una <b>tasa</b> (no un conteo bruto), con una paleta <b>secuencial</b> (o divergente si hay punto medio); el valor se deja continuo (<code>scale_fill_distiller</code>) o se agrupa en 4–7 clases con <code>cut()</code> y se usa una escala discreta (<code>scale_fill_brewer</code>).</p>
+  <ol class="steps">
+    <li><b>Normaliza</b>: <code>mutate(p_internet = Internet / Poblacion * 100)</code>. Un conteo hace que los estados más poblados siempre sean los más oscuros.</li>
+    <li><b>Continuo</b>: <code>geom_sf(aes(fill = p_internet)) + scale_fill_distiller(palette = "Blues", direction = 1)</code> o <code>scale_fill_viridis_c()</code>.</li>
+    <li><b>Clases</b>: <code>cut(x, breaks = 5)</code> = 5 intervalos de igual ancho; <code>cut(x, breaks = quantile(x, 0:5/5), include.lowest = TRUE)</code> = quintiles (mismo número de estados por clase). Luego <code>scale_fill_brewer(palette = "Blues", name = "…")</code>. Alternativa directa: <code>scale_fill_fermenter()</code>.</li>
+    <li>Etiquetas: <code>labs(title, fill = "Penetración (%)")</code>; mapa limpio: <code>theme_void()</code>.</li>
+    <li>Leaflet equivalente: <code>colorNumeric</code> (continuo→continuo), <code>colorBin</code> (continuo→clases de igual ancho), <code>colorQuantile</code> (clases con igual número de observaciones), <code>colorFactor</code> (categórico).</li>
+  </ol>
+  <details class="why"><summary>¿Por qué un mapa?</summary><p>P3#3: la ventaja principal de un mapa para datos con relación geográfica es que la información suele ser <b>más fácil de asimilar porque se establece una relación empática con el observador</b> (reconoce su estado, su región). No es que use los canales más eficaces —el color es poco preciso y el área de los estados distorsiona la importancia— ni que no exista otra representación (una barra ordenada por estado es más precisa).</p></details>
+  <div class="tradeoff"><strong>Costo / contraste:</strong> intervalos iguales respetan las distancias pero pueden dejar clases vacías; cuantiles reparten estados por igual pero agrupan valores muy distintos. En ambos casos el área grande (Chihuahua) pesa visualmente más que la pequeña (CDMX) aunque tenga menos gente.</div>
+  <ul class="traps">
+    <li>En el final: <code>p_internet = Internet / Celular</code> es una razón entre usuarios de dos tecnologías, no penetración. Lo correcto sería dividir entre la población (si existe la columna) — justifica tu denominador.</li>
+    <li><code>cut()</code> produce etiquetas como «(0.734,0.786]»: mejora con <code>labels =</code> o <code>dig.lab</code>.</li>
+    <li><code>scale_fill_brewer</code> sobre una variable numérica continua da error: es para discretas.</li>
+    <li>Paleta secuencial para tasas; no arcoíris.</li>
+  </ul>
+  <details class="model"><summary>Código modelo (Pregunta 5 del final)</summary><pre class="code">library(sf); library(dplyr); library(ggplot2)
+df5     &lt;- read.csv("EndutihEntidad2024.csv")
+mxpolig &lt;- st_read("MapaMexico.geojson", quiet = TRUE)
+mapa &lt;- mxpolig %&gt;%
+  left_join(df5, by = "ENTIDAD") %&gt;%
+  mutate(p_internet = Internet / Poblacion * 100,
+         grupo = cut(p_internet, breaks = 5))
+ggplot(mapa) +
+  geom_sf(aes(fill = grupo), color = "white", linewidth = 0.2) +
+  scale_fill_brewer(palette = "Blues", name = "Usuarios de internet (%)") +
+  labs(title = "Penetración de internet por entidad, 2024") +
+  theme_void()</pre></details>
+  <div class="exam">Preguntas: <span class="qref">F#P5</span> <span class="qref">P3#2</span> <span class="qref">P3#3</span></div>
+  <details class="check"><summary>Ponte a prueba</summary><ol><li>¿Qué diferencia hay entre colorBin y colorQuantile?</li><li>¿Por qué normalizar? ¿Contra qué?</li><li>¿Cuál es la ventaja principal de un mapa según el curso?</li></ol></details>
+</article>
+
+<article class="concept" id="c-geo-raster" data-level="2" data-minutes="20">
+  <header>
+    <h3>Raster con terra</h3>
+    <span class="badge lvl2">Nivel 2 · Imp 5</span>
+    <span class="badge time">20 min</span>
+    <label class="done"><input type="checkbox" data-track="c-geo-raster"> Dominado</label>
+  </header>
+  <p class="tldr"><strong>En una frase:</strong> un raster es una malla de celdas con un valor por celda (temperatura, elevación); con <b>terra</b> se lee con <code>rast()</code>, se limpia con <code>ifel()</code>, se recorta con <code>crop()</code>, se resume con <code>global()</code> y, para ggplot, se convierte a data frame (x, y, valor) y se dibuja con <code>geom_raster</code> o <code>geom_tile</code>.</p>
+  <ol class="steps">
+    <li><code>lst &lt;- rast("archivo.tif")</code> → SpatRaster; imprime para ver dimensiones, resolución, extensión y CRS; <code>ncell</code>, <code>nrow</code>, <code>ncol</code>.</li>
+    <li>Faltantes guardados como 0: <code>lst &lt;- ifel(lst == 0, NA, lst)</code>; aritmética por celda: <code>lst_c &lt;- lst * 0.02 - 273.15</code> (a °C).</li>
+    <li>Estadísticos: <code>global(lst_c, fun = "mean", na.rm = TRUE)</code> (mean, sd, max, min).</li>
+    <li>Recortar: <code>crop(lst_c, ext(-86, -80.5, 30, 35.5))</code>.</li>
+    <li>A data frame: <code>as.data.frame(lst_c, xy = TRUE)</code> (o la función rasterdf de la práctica, con agregación para reducir celdas) → <code>ggplot(df, aes(x, y, fill = temperatura)) + geom_raster() + scale_fill_distiller(palette = "YlOrRd") + coord_sf()</code>.</li>
+  </ol>
+  <ul class="traps">
+    <li>Pasar un raster a data frame es ineficiente (muchas celdas iguales): agrega (reduce resolución) si es grande.</li>
+    <li>Variable continua → paleta secuencial continua; categorías de uso de suelo → <code>scale_fill_manual</code> con colores por clase.</li>
+  </ul>
+  <details class="model"><summary>Respuesta modelo de examen</summary><p>Los datos vector representan entidades discretas (puntos, líneas, polígonos) con atributos y se manejan con sf; los raster representan campos continuos como una malla regular de celdas, cada una con un valor, y se manejan con terra. Para graficar un raster en ggplot se convierte a un data frame con coordenadas x, y y el valor de cada celda, y se usa geom_raster con una escala de color continua.</p></details>
+  <div class="exam">Preguntas: <span class="qref">Pr5 preguntas 1–5</span> <span class="qref">P2 (TempMedia_Mexico.tif)</span></div>
+  <details class="check"><summary>Ponte a prueba</summary><ol><li>¿Para qué sirve ifel en la práctica?</li><li>¿Qué geom de ggplot dibuja un raster?</li></ol></details>
+</article>
+
+<article class="concept" id="c-geo-leaflet" data-level="1" data-minutes="35">
+  <header>
+    <h3>Leaflet: mapas base, marcadores, popups y paletas</h3>
+    <span class="badge lvl1">Nivel 1 · Imp 9</span>
+    <span class="badge time">35 min</span>
+    <label class="done"><input type="checkbox" data-track="c-geo-leaflet"> Dominado</label>
+  </header>
+  <p class="tldr"><strong>En una frase:</strong> Leaflet construye un mapa <b>interactivo</b> por capas unidas con <code>%&gt;%</code> (no <code>+</code>): <code>leaflet()</code> → mapa base (<code>addTiles</code>/<code>addProviderTiles</code>) → <code>setView</code> → capas (<code>addCircles</code>, <code>addCircleMarkers</code>, <code>addMarkers</code>, <code>addPolygons</code>) → <code>addLegend</code>.</p>
+  <ol class="steps">
+    <li><code>leaflet(datos) %&gt;% addTiles()</code> (OpenStreetMap por defecto) o <code>addProviderTiles("CartoDB.Positron")</code> / <code>providers$CartoDB.Voyager</code>.</li>
+    <li><code>setView(lng, lat, zoom)</code>: centro y acercamiento (zoom chico = lejos).</li>
+    <li><b><code>addCircles(radius = …)</code></b> dibuja círculos como <b>polígonos con radio en metros</b> (crecen con el zoom). <b><code>addCircleMarkers(radius = …)</code></b> añade marcadores tipo punto con <b>radio en píxeles</b> (tamaño fijo en pantalla) (P3#4).</li>
+    <li><b>popup</b> = al dar clic, admite HTML (<code>paste0("&lt;strong&gt;Magnitud: &lt;/strong&gt;", mag, "&lt;br&gt;")</code>); <b>label</b> = al pasar el ratón, texto corto.</li>
+    <li><b>Paletas</b> (P3#2): <code>colorNumeric("YlOrRd", domain = x)</code> continuo→continuo; <code>colorBin("Blues", x, bins = 5)</code> continuo→discreto en intervalos; <code>colorQuantile("Blues", x, n = 5)</code> continuo→discreto con observaciones repartidas homogéneamente; <code>colorFactor("Set1", categoria)</code> categórico. Se usan como función: <code>fillColor = ~pal(x)</code>, y en <code>addLegend(pal = pal, values = ~x, title = …)</code>.</li>
+    <li>Coropleta: <code>addPolygons(fillColor = ~pal(tasa), fillOpacity = .7, color = "white", weight = 1, label = ~ENTIDAD)</code>. Grupos y menú: <code>group = "…"</code> + <code>addLayersControl(overlayGroups = …)</code>; muchos puntos: <code>clusterOptions = markerClusterOptions()</code>.</li>
+  </ol>
+  <details class="why"><summary>¿Por qué sqrt(10^mag)?</summary><p>La magnitud de un sismo es logarítmica: un 7 libera ~10 veces la amplitud de un 6. Con <code>radius = mag</code> todos los círculos parecen iguales. Como el canal es el <b>área</b> (∝ r²), hacer <code>radius = sqrt(10^mag) * k</code> logra que el área crezca como 10<sup>mag</sup>, proporcional a la amplitud.</p></details>
+  <div class="tradeoff"><strong>Costo / contraste:</strong> Leaflet es interactivo (zoom, arrastrar, popups) y se integra con Shiny (<code>leafletOutput</code> / <code>renderLeaflet</code>, <code>leafletProxy</code> para actualizar sin redibujar); ggplot + geom_sf es estático pero mejor para impresión y reportes. Leaflet necesita WGS84.</div>
+  <ul class="traps">
+    <li>En Leaflet las columnas se refieren con fórmula: <code>~mag</code>, o con <code>datos$mag</code>; nunca <code>aes()</code>.</li>
+    <li>Se encadena con <code>%&gt;%</code>; usar <code>+</code> da error.</li>
+    <li>El mapa no se ve en un PDF: es un htmlwidget (HTML/JavaScript).</li>
+  </ul>
+  <details class="model"><summary>Código modelo (Tercer Parcial, día 30 de COVID)</summary><pre class="code">library(leaflet); library(dplyr)
+d30 &lt;- covid %&gt;% filter(day == 30)
+pal &lt;- colorBin("YlOrRd", domain = d30$value, bins = 5)
+leaflet(d30) %&gt;%
+  addProviderTiles("CartoDB.Positron") %&gt;%
+  setView(lng = 110, lat = 30, zoom = 3) %&gt;%
+  addCircleMarkers(lng = ~lng, lat = ~lat,
+                   radius = ~sqrt(value) / 5,
+                   color = ~pal(value), fillOpacity = 0.7, stroke = FALSE,
+                   popup = ~paste0("&lt;strong&gt;", country, "&lt;/strong&gt;&lt;br&gt;Casos: ", value),
+                   label = ~country) %&gt;%
+  addLegend("bottomright", pal = pal, values = ~value, title = "Casos (día 30)")</pre></details>
+  <div class="exam">Preguntas: <span class="qref">P3#2</span> <span class="qref">P3#4</span> <span class="qref">P3-práctico 1</span> <span class="qref">Pres.8</span></div>
+  <details class="check"><summary>Ponte a prueba</summary><ol><li>Relaciona: datos continuos con paleta discreta y observaciones homogéneas → ¿qué función?</li><li>¿Qué diferencia hay entre popup y label?</li><li>¿Por qué un círculo de addCircles crece al hacer zoom?</li></ol></details>
+</article>
+
+</div></div>
+</section>

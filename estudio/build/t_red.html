@@ -1,0 +1,167 @@
+<section class="panel" id="p-red" role="tabpanel" aria-labelledby="tab-red" data-block="red">
+  <div class="layout"><nav class="toc" aria-label="Conceptos de redes y árboles"></nav><div class="content"><div class="toc-mobile"></div>
+<h2 class="block-title">Redes y árboles</h2>
+<p class="block-intro">Fuente: presentación 6 «Gráficas para redes» y «Gráficas para árboles», la práctica de ggraph (red de investigadores LadaFb) y la guía del Segundo Parcial (dendrograma circular de una jerarquía). En el Tercer Parcial: «¿qué visualización despliega datos jerárquicos de forma anidada?» → treemap.</p>
+
+<article class="concept" id="c-red-props" data-level="1" data-minutes="30">
+  <header>
+    <h3>Propiedades de redes: grado, centralidad, diámetro y densidad</h3>
+    <span class="badge lvl1">Nivel 1 · Imp 8</span>
+    <span class="badge time">30 min</span>
+    <label class="done"><input type="checkbox" data-track="c-red-props"> Dominado</label>
+  </header>
+  <p class="tldr"><strong>En una frase:</strong> una red es un grafo de <b>nodos</b> y <b>enlaces</b> (dirigidos o no, con peso o no), y se describe con el <b>grado</b> de cada nodo (in/out), su <b>centralidad</b> (grado, cercanía, intermediación, eigenvector) y medidas globales como componentes, diámetro, radio y densidad.</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 640 220" role="img" aria-label="Grafo dirigido: nodo A con indegree 3 y outdegree 2; nodo puente B conecta dos grupos y tiene alta intermediación">
+      <defs><marker id="arr-red" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--line)"/></marker></defs>
+      <g stroke="var(--line)" stroke-width="1.5" marker-end="url(#arr-red)">
+        <line x1="40" y1="40" x2="104" y2="94"/><line x1="40" y1="180" x2="104" y2="126"/><line x1="20" y1="110" x2="96" y2="110"/>
+        <line x1="134" y1="104" x2="196" y2="60"/><line x1="134" y1="116" x2="196" y2="160"/>
+      </g>
+      <g stroke="var(--line)" stroke-width="1.5">
+        <line x1="380" y1="60" x2="440" y2="110"/><line x1="380" y1="160" x2="440" y2="110"/><line x1="380" y1="60" x2="380" y2="160"/>
+        <line x1="440" y1="110" x2="520" y2="110"/>
+        <line x1="520" y1="110" x2="590" y2="55"/><line x1="520" y1="110" x2="590" y2="165"/><line x1="590" y1="55" x2="590" y2="165"/>
+      </g>
+      <g font-size="13" fill="var(--ink)">
+        <circle cx="120" cy="110" r="16" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="120" y="115" text-anchor="middle" font-weight="600">A</text>
+        <circle cx="40" cy="40" r="9" fill="var(--box)" stroke="var(--line)"/><circle cx="40" cy="180" r="9" fill="var(--box)" stroke="var(--line)"/><circle cx="14" cy="110" r="9" fill="var(--box)" stroke="var(--line)"/>
+        <circle cx="205" cy="54" r="9" fill="var(--box)" stroke="var(--line)"/><circle cx="205" cy="166" r="9" fill="var(--box)" stroke="var(--line)"/>
+        <text x="120" y="205" text-anchor="middle">indegree 3 · outdegree 2 · degree 5</text>
+        <circle cx="380" cy="60" r="9" fill="var(--box)" stroke="var(--line)"/><circle cx="380" cy="160" r="9" fill="var(--box)" stroke="var(--line)"/>
+        <circle cx="440" cy="110" r="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="440" y="115" text-anchor="middle" font-weight="600">B</text>
+        <circle cx="520" cy="110" r="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><text x="520" y="115" text-anchor="middle" font-weight="600">C</text>
+        <circle cx="590" cy="55" r="9" fill="var(--box)" stroke="var(--line)"/><circle cx="590" cy="165" r="9" fill="var(--box)" stroke="var(--line)"/>
+        <text x="485" y="205" text-anchor="middle">B y C: puentes → alta intermediación (betweenness)</text>
+      </g>
+    </svg>
+    <figcaption>Lámina 28 (grado) y 32 (centralidad) de la presentación 6.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li><b>Grado</b>: número de vecinos (≤ n−1). Dirigida: <b>indegree</b> (enlaces que llegan) y <b>outdegree</b> (que salen).</li>
+    <li><b>Enlaces</b>: dirigidos (A le regaló a B, A cita a B) o no dirigidos (coautores, hermanos); atributos: peso (frecuencia), ranking, tipo.</li>
+    <li><b>Centralidad de grado</b>: proporción de nodos ligados a uno → hubs/influencers. <b>Cercanía (closeness)</b>: qué tan cerca está de todos (mínima distancia promedio). <b>Intermediación (betweenness)</b>: cuántos caminos más cortos pasan por él → puentes entre subredes. <b>Eigenvector</b>: importante si sus vecinos son importantes («a quién conoces»).</li>
+    <li><b>Excentricidad</b> de un nodo: su distancia máxima a cualquier otro. <b>Diámetro</b> = máxima excentricidad; <b>radio</b> = mínima excentricidad. <b>Circunferencia</b>: longitud del ciclo más largo.</li>
+    <li><b>Densidad</b>: enlaces existentes / enlaces posibles. <b>Conectividad</b>: índice beta = e/n; pocos enlaces → red débil.</li>
+    <li>En R: <code>degree(g, mode = "in")</code>, <code>closeness(g)</code>, <code>betweenness(g)</code>, <code>eigen_centrality(g)$vector</code>, <code>diameter(g)</code>, <code>edge_density(g)</code>, <code>components(g)</code>.</li>
+  </ol>
+  <details class="why"><summary>¿Para qué sirven?</summary><p>Casi todas las redes reales (neuronas, internet, coautores, transporte, contagios) comparten propiedades: una componente gigante, diámetro pequeño, alto agrupamiento y hubs. Las centralidades responden preguntas distintas: ¿quién tiene más contactos? (grado), ¿quién difunde más rápido? (cercanía), ¿quién controla el flujo entre grupos? (intermediación), ¿quién está conectado con los importantes? (eigenvector).</p></details>
+  <ul class="traps">
+    <li>Intermediación alta ≠ grado alto: un nodo con solo 2 enlaces puede ser el único puente entre dos comunidades.</li>
+    <li>El diámetro es la mayor de las distancias más cortas, no el camino más largo posible.</li>
+    <li>Vocabulario equivalente: vértices/aristas (matemáticas), nodos/enlaces (computación), actores/relaciones (sociología).</li>
+  </ul>
+  <details class="model"><summary>Respuesta modelo de examen</summary><p>El grado de un nodo es su número de enlaces; en redes dirigidas se distingue el indegree (enlaces que recibe) del outdegree (los que emite). La centralidad mide la influencia relativa: de grado (proporción de nodos conectados, identifica hubs), de cercanía (distancia mínima promedio al resto, qué tan rápido llega la información), de intermediación (cuántos caminos más cortos pasan por el nodo, identifica puentes entre subredes) y de eigenvector (la importancia depende de la importancia de los vecinos). A nivel global, el diámetro es la máxima excentricidad, el radio la mínima, y la densidad la proporción de enlaces existentes sobre los posibles.</p></details>
+  <div class="exam">Preguntas: <span class="qref">Pres.6 lám. 27–33</span> <span class="qref">P2 guía (grado promedio, comunidades)</span></div>
+  <details class="check"><summary>Ponte a prueba</summary><ol><li>¿Qué centralidad usarías para encontrar al «puente» entre dos departamentos?</li><li>Define diámetro y radio con excentricidad.</li></ol></details>
+</article>
+
+<article class="concept" id="c-red-modelos" data-level="2" data-minutes="20">
+  <header>
+    <h3>Modelos de redes: aleatorias, mundo pequeño y libres de escala</h3>
+    <span class="badge lvl2">Nivel 2 · Imp 5</span>
+    <span class="badge time">20 min</span>
+    <label class="done"><input type="checkbox" data-track="c-red-modelos"> Dominado</label>
+  </header>
+  <p class="tldr"><strong>En una frase:</strong> las <b>aleatorias</b> (Erdős–Rényi) tienen poco agrupamiento y una componente gigante cuando los enlaces son del orden de los nodos; las de <b>mundo pequeño</b> (Watts–Strogatz) tienen alto agrupamiento y diámetro pequeño (d ≈ log N / log k); las <b>libres de escala</b> tienen hubs (grado con cola larga), resisten fallas aleatorias pero no ataques a los hubs.</p>
+  <ol class="steps">
+    <li><b>Erdős–Rényi (1959)</b>: cada par se conecta con probabilidad p. Pocas componentes, bajo agrupamiento. «Magia»: cuando L ~ N aparece una componente gigante (transición de fase). <code>erdos.renyi.game(20, 0.2)</code> / <code>sample_gnp()</code>.</li>
+    <li><b>Mundo pequeño</b>: seis grados de separación, número de Bacon/Erdős; reconectar al azar unos pocos enlaces de una red regular reduce mucho el diámetro sin perder agrupamiento. Documentos web: d ≈ 0.35 + 2 log N (≈19 en 1998).</li>
+    <li><b>Lazos débiles (Granovetter)</b>: para conseguir empleo, difundir rumores o epidemias importan más los enlaces débiles, porque conectan con otros grupos.</li>
+    <li><b>Hubs y ley de Pareto</b>: 80 % de los enlaces en ~15 % de las páginas; los hubs dominan la estructura y hacen que la red sea de mundo pequeño.</li>
+    <li><b>Libres de escala</b>: distribución de grado de cola larga (auto-organización). Robustas ante fallas aleatorias; vulnerables a ataques dirigidos a hubs.</li>
+    <li><b>Contagio</b>: la velocidad de difusión depende de la estructura y de los hubs; clusters aislados limitan la diseminación.</li>
+  </ol>
+  <ul class="traps">
+    <li>Robustez: una red aleatoria se fragmenta con fallas al azar; una libre de escala no (casi todos los nodos son poco importantes), pero sí si se atacan los hubs.</li>
+  </ul>
+  <details class="model"><summary>Respuesta modelo de examen</summary><p>Las redes naturales suelen tener una componente gigante, diámetro pequeño (crece como log N), alto agrupamiento y mezcla de conexiones locales y de larga distancia; el modelo aleatorio explica la componente gigante pero no el agrupamiento, el de mundo pequeño explica agrupamiento con diámetro corto, y el libre de escala explica los hubs: su grado sigue una cola larga, lo que las hace tolerantes a fallos aleatorios pero frágiles ante ataques a los hubs.</p></details>
+  <div class="exam">Preguntas: <span class="qref">Pres.6 lám. 15–34</span></div>
+  <details class="check"><summary>Ponte a prueba</summary><ol><li>¿Por qué una red libre de escala es vulnerable a ataques organizados?</li><li>¿Qué son los lazos débiles y por qué importan?</li></ol></details>
+</article>
+
+<article class="concept" id="c-red-layout" data-level="1" data-minutes="35">
+  <header>
+    <h3>Visualizar redes: nodo-enlace, fuerza dirigida, igraph y ggraph</h3>
+    <span class="badge lvl1">Nivel 1 · Imp 8</span>
+    <span class="badge time">35 min</span>
+    <label class="done"><input type="checkbox" data-track="c-red-layout"> Dominado</label>
+  </header>
+  <p class="tldr"><strong>En una frase:</strong> en un diagrama nodo-enlace los nodos son puntos y los enlaces líneas; la disposición <b>dirigida por fuerza</b> simula nodos que se repelen y enlaces-resorte que atraen hasta el equilibrio, así que la <b>posición no codifica ningún atributo</b> (es consecuencia del algoritmo); en R se analiza con <b>igraph</b> y se dibuja con <b>ggraph</b>.</p>
+  <ol class="steps">
+    <li>Crear el grafo: <code>g &lt;- graph_from_data_frame(aristas, vertices = nodos, directed = TRUE)</code> (las dos primeras columnas de aristas son origen y destino) o <code>as_tbl_graph()</code> de tidygraph.</li>
+    <li>Métricas como atributos de nodo: <code>V(g)$grado &lt;- degree(g)</code>; comunidades: <code>V(g)$com &lt;- as.factor(membership(cluster_louvain(as.undirected(g))))</code>.</li>
+    <li>Dibujar: <code>ggraph(g, layout = "fr")</code> (Fruchterman–Reingold) o <code>"kk"</code> (Kamada–Kawai) <code>+ geom_edge_link(alpha = .4) + geom_node_point(aes(size = grado, color = departamento)) + geom_node_text(aes(label = name), repel = TRUE) + theme_void()</code>.</li>
+    <li>Flechas en dirigidos: <code>geom_edge_link(arrow = arrow(length = unit(2, "mm")), end_cap = circle(3, "mm"))</code>; grosor por peso: <code>aes(width = Weight)</code>.</li>
+    <li>Otras disposiciones: lineal con arcos (<code>layout = "linear", geom_edge_arc()</code>), circular (<code>layout = "linear", circular = TRUE</code>), matriz de adyacencia (escala mejor en redes densas).</li>
+  </ol>
+  <details class="why"><summary>¿Fortalezas y límites de la fuerza dirigida?</summary><p>Sirve para explorar la topología y localizar trayectorias: nodos muy conectados aparecen como clusters y se minimizan cruces y traslapes. Pero (1) la posición no significa nada por sí misma y los clusters visuales hay que tomarlos con cautela, (2) el resultado no es determinista (cambia cada corrida; usa <code>set.seed()</code>), y (3) escala mal en espacio visual y en cómputo («hairball»).</p></details>
+  <div class="tradeoff"><strong>Costo / contraste:</strong> igraph es la potencia de análisis (centralidades, comunidades, optimizado para grafos grandes) con visualización limitada; ggraph extiende la gramática de ggplot2 con layouts y geoms de nodos/enlaces. Por eso se usan juntos.</div>
+  <ul class="traps">
+    <li>«Dos nodos cercanos en la gráfica son similares»: no necesariamente; la distancia es un artefacto del layout.</li>
+    <li>En ggraph los enlaces usan <code>geom_edge_*</code> y sus estéticas propias (<code>edge_width</code>, <code>edge_colour</code>), no <code>geom_segment</code>.</li>
+    <li><code>cluster_louvain()</code> requiere grafo no dirigido: <code>as.undirected(g)</code> (o <code>as_undirected</code> en igraph 2).</li>
+  </ul>
+  <details class="model"><summary>Código modelo (red LadaFb)</summary><pre class="code">library(igraph); library(ggraph)
+nodos   &lt;- read.csv("NodosLadaFb.csv")
+aristas &lt;- read.csv("AristasLadaFb.csv")
+g &lt;- graph_from_data_frame(aristas[, c("Source", "Target", "Weight")],
+                           vertices = nodos, directed = TRUE)
+V(g)$grado &lt;- degree(g, mode = "all")
+set.seed(1)
+ggraph(g, layout = "fr") +
+  geom_edge_link(alpha = 0.3, arrow = arrow(length = unit(2, "mm"))) +
+  geom_node_point(aes(size = grado, color = departamento)) +
+  geom_node_text(aes(label = name), size = 3, repel = TRUE) +
+  labs(title = "Red de colaboración", size = "Grado", color = "Departamento") +
+  theme_void()</pre></details>
+  <div class="exam">Preguntas: <span class="qref">Pres.6 lám. 36–41</span> <span class="qref">Práctica ggraph</span></div>
+  <details class="check"><summary>Ponte a prueba</summary><ol><li>¿Qué codifica la posición en una red con layout "fr"?</li><li>¿Qué hace cada librería: igraph vs ggraph?</li></ol></details>
+</article>
+
+<article class="concept" id="c-red-arboles" data-level="1" data-minutes="30">
+  <header>
+    <h3>Árboles: conexión, contención (treemap) y posición (sunburst, icicle)</h3>
+    <span class="badge lvl1">Nivel 1 · Imp 9</span>
+    <span class="badge time">30 min</span>
+    <label class="done"><input type="checkbox" data-track="c-red-arboles"> Dominado</label>
+  </header>
+  <p class="tldr"><strong>En una frase:</strong> un árbol es una red jerárquica sin ciclos y se dibuja con <b>conexión</b> (nodo-enlace, Reingold–Tilford, dendrograma), con <b>contención</b> (el <b>treemap</b>: hijos dentro del área del padre, área = valor de la hoja) o con <b>posición</b> (icicle rectilíneo, sunburst radial).</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 640 190" role="img" aria-label="Misma jerarquía en tres formas: árbol de conexión, treemap de contención e icicle de posición">
+      <g font-size="12" fill="var(--ink)" stroke="var(--line)">
+        <line x1="100" y1="30" x2="50" y2="90"/><line x1="100" y1="30" x2="150" y2="90"/><line x1="50" y1="90" x2="25" y2="150"/><line x1="50" y1="90" x2="75" y2="150"/><line x1="150" y1="90" x2="125" y2="150"/><line x1="150" y1="90" x2="175" y2="150"/>
+        <g fill="var(--box)"><circle cx="100" cy="30" r="9"/><circle cx="50" cy="90" r="8"/><circle cx="150" cy="90" r="8"/><circle cx="25" cy="150" r="7"/><circle cx="75" cy="150" r="7"/><circle cx="125" cy="150" r="7"/><circle cx="175" cy="150" r="7"/></g>
+        <text x="100" y="180" text-anchor="middle" stroke="none">Conexión (nodo-enlace)</text>
+        <rect x="230" y="20" width="180" height="140" fill="var(--surface)"/>
+        <rect x="234" y="24" width="104" height="132" fill="var(--accent-soft)"/><rect x="342" y="24" width="64" height="132" fill="var(--box)"/>
+        <rect x="238" y="28" width="96" height="78" fill="var(--surface)"/><rect x="238" y="110" width="96" height="42" fill="var(--surface)"/>
+        <rect x="346" y="28" width="56" height="50" fill="var(--surface)"/><rect x="346" y="82" width="56" height="70" fill="var(--surface)"/>
+        <text x="320" y="180" text-anchor="middle" stroke="none">Contención (treemap): solo hojas visibles</text>
+        <rect x="450" y="20" width="170" height="30" fill="var(--box)"/>
+        <rect x="450" y="50" width="100" height="30" fill="var(--accent-soft)"/><rect x="550" y="50" width="70" height="30" fill="var(--accent-soft)"/>
+        <rect x="450" y="80" width="60" height="30" fill="var(--surface)"/><rect x="510" y="80" width="40" height="30" fill="var(--surface)"/><rect x="550" y="80" width="30" height="30" fill="var(--surface)"/><rect x="580" y="80" width="40" height="30" fill="var(--surface)"/>
+        <text x="535" y="180" text-anchor="middle" stroke="none">Posición (icicle): intermedios y hojas</text>
+      </g>
+    </svg>
+    <figcaption>Lámina 47 de la presentación 6. El sunburst es el icicle en coordenadas polares.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li><b>Reingold–Tilford</b>: árbol nodo-enlace compacto y sin traslapes que enfatiza padre-hijo. En versión <b>radial</b>: la proximidad angular muestra hermanos y la distancia al centro, la profundidad.</li>
+    <li><b>Dendrograma</b> en ggraph: <code>ggraph(g, layout = "dendrogram") + geom_edge_diagonal() + geom_node_point() + geom_node_text(aes(label = name, filter = leaf))</code>; circular con <code>circular = TRUE</code>.</li>
+    <li><b>Treemap</b>: contención; el área encierra la jerarquía y su tamaño codifica un atributo cuantitativo (hasta 2: área y color); ejes rectilíneos; fácil consultar hojas (uso de disco). <code>ggplot(G20, aes(area = gdp_mil_usd, fill = hdi, label = country, subgroup = region)) + geom_treemap() + geom_treemap_subgroup_border() + geom_treemap_text()</code>.</li>
+    <li><b>Icicle</b>: <code>ggraph(g, "partition") + geom_node_tile(aes(fill = depth))</code>; <b>sunburst</b>: lo mismo con <code>circular = TRUE</code>. Muestran nodos intermedios y hojas.</li>
+  </ol>
+  <details class="why"><summary>¿Conexión o contención?</summary><p>Para entender la topología y seguir trayectorias, la conexión es mejor. Para enfatizar la relación jerárquica y comparar tamaños de las hojas, la contención (treemap) es más útil: los hijos se encierran en el área del padre creando un plano anidado. Por eso el treemap es la respuesta a «datos jerárquicos de forma anidada» (P3#1).</p></details>
+  <ul class="traps">
+    <li>En el treemap solo las hojas son visibles; los nodos intermedios solo se adivinan por los bordes.</li>
+    <li>Una jerarquía donde un nodo tiene dos jefes ya no es árbol (ggraph avisa «Multiple parents. Unfolding graph» y duplica el nodo, como en la guía del 2.º parcial).</li>
+    <li>El área del treemap codifica magnitud con un canal poco preciso: sirve para proporciones gruesas, no para comparar valores cercanos.</li>
+  </ul>
+  <details class="model"><summary>Respuesta modelo de examen</summary><p>Los datos jerárquicos se visualizan de forma anidada con un <b>treemap</b>: cada nodo es un rectángulo que contiene a sus hijos, y el área de cada hoja es proporcional a un atributo cuantitativo (otro puede ir en el color). Usa marcas de contención en lugar de conexión, lo que enfatiza la jerarquía y permite comparar las hojas, aunque solo las hojas son visibles. Alternativas: árbol nodo-enlace (Reingold–Tilford) para la topología, e icicle o sunburst (posición) para ver nodos intermedios y hojas.</p></details>
+  <div class="exam">Preguntas: <span class="qref">P3#1</span> <span class="qref">P2 guía (dendrograma)</span> <span class="qref">Pres.6 lám. 43–52</span></div>
+  <details class="check"><summary>Ponte a prueba</summary><ol><li>¿Qué tres tipos de marcas sirven para árboles?</li><li>¿Qué codifica el área de un treemap?</li><li>¿Qué diferencia hay entre icicle y sunburst?</li></ol></details>
+</article>
+
+</div></div>
+</section>

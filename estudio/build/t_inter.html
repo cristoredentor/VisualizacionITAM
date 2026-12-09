@@ -1,0 +1,148 @@
+<section class="panel" id="p-inter" role="tabpanel" aria-labelledby="tab-inter" data-block="inter">
+  <div class="layout"><nav class="toc" aria-label="Conceptos de interactividad"></nav><div class="content"><div class="toc-mobile"></div>
+<h2 class="block-title">Shiny, cuadros de mando y Tableau</h2>
+<p class="block-intro">Fuente: presentaciones 9 «Shiny» y 10 «Cuadros de mando», prácticas 9 y 10 (Tableau), el Tercer Parcial (P3#5–P3#10) y las preguntas 6 (cuadro de mando en Shiny) y 7 (dashboard en Tableau) del <b>examen final</b>. Shiny no corre dentro de esta página, pero el <a href="#lab">Laboratorio</a> revisa tu código (pares Output ↔ render, layout de 12 columnas, filtros por input).</p>
+
+<article class="concept" id="c-int-interact" data-level="2" data-minutes="10">
+  <header>
+    <h3>Interactividad: beneficios y limitaciones</h3>
+    <span class="badge lvl2">Nivel 2 · Imp 5</span>
+    <span class="badge time">10 min</span>
+    <label class="done"><input type="checkbox" data-track="c-int-interact"> Dominado</label>
+  </header>
+  <p class="tldr"><strong>En una frase:</strong> la interactividad permite <b>navegar</b> (desplazar, zoom), <b>seleccionar</b> (de lo general a lo particular, resaltar) y <b>cambiar parámetros</b> (widgets), lo que apoya el análisis exploratorio; a cambio, los controles ocupan espacio, recordar estados cansa la memoria de trabajo, es difícil anticipar qué necesita el usuario y cuesta tiempo y cómputo.</p>
+  <ul class="traps">
+    <li>Limitaciones a recordar: espacio (data-ink ratio), carga cognitiva, anticipar necesidades, costo.</li>
+    <li>Es el mantra de Shneiderman hecho interfaz: overview → zoom y filtro → detalles bajo demanda.</li>
+  </ul>
+  <details class="model"><summary>Respuesta modelo de examen</summary><p>Las visualizaciones interactivas son más flexibles: el usuario puede navegar (desplazarse, acercarse), seleccionar y resaltar ítems, y cambiar parámetros con widgets como sliders, checkboxes, botones de radio o menús, lo que apoya el análisis exploratorio y la personalización. Sus limitaciones: los controles ocupan espacio y perturban la visualización, recordar estados previos impone carga cognitiva, es difícil anticipar qué controles necesitará el usuario y tienen un costo en tiempo y procesamiento.</p></details>
+  <div class="exam">Preguntas: <span class="qref">Pres.9 lám. 2–3</span></div>
+</article>
+
+<article class="concept" id="c-int-shiny" data-level="1" data-minutes="45">
+  <header>
+    <h3>Shiny: ui, server, Output ↔ render y layouts</h3>
+    <span class="badge lvl1">Nivel 1 · Imp 10</span>
+    <span class="badge time">45 min</span>
+    <label class="done"><input type="checkbox" data-track="c-int-shiny"> Dominado</label>
+  </header>
+  <p class="tldr"><strong>En una frase:</strong> una app Shiny tiene una <b>ui</b> (cómo se ve: layout, entradas <code>*Input("id")</code> y huecos de salida <code>*Output("id")</code>) y un <b>server</b> (qué hace: <code>output$id &lt;- render*({ … input$id … })</code>), y <code>shinyApp(ui, server)</code> las une; cada vez que cambia un input, se re-ejecutan los render que lo leen.</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 640 220" role="img" aria-label="Flujo de Shiny: selectInput anio en la ui produce input dollar anio, que lee renderPlot en el server para llenar output dollar grafica_edad, que se muestra en plotOutput grafica_edad">
+      <defs><marker id="arr-shy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
+      <g font-size="13">
+        <rect x="10" y="10" width="270" height="200" rx="12" fill="var(--surface)" stroke="var(--border)"/>
+        <text x="24" y="34" font-weight="700" fill="var(--ink)">ui · front-end (cómo se ve)</text>
+        <rect x="24" y="50" width="240" height="44" rx="8" fill="var(--box)"/><text x="36" y="77" fill="var(--ink)">selectInput("anio", …)</text>
+        <rect x="24" y="140" width="240" height="44" rx="8" fill="var(--box)"/><text x="36" y="167" fill="var(--ink)">plotOutput("grafica_edad")</text>
+        <rect x="360" y="10" width="270" height="200" rx="12" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="374" y="34" font-weight="700" fill="var(--ink)">server · back-end (qué hace)</text>
+        <rect x="374" y="50" width="240" height="134" rx="8" fill="var(--box)"/>
+        <text x="386" y="74" fill="var(--ink)">output$grafica_edad &lt;-</text>
+        <text x="398" y="96" fill="var(--ink)">renderPlot({</text>
+        <text x="410" y="118" fill="var(--ink)">filter(Año == input$anio)</text>
+        <text x="410" y="140" fill="var(--ink)">ggplot(…)</text>
+        <text x="398" y="162" fill="var(--ink)">})</text>
+        <path d="M264 72 H368" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#arr-shy)"/><text x="316" y="64" text-anchor="middle" font-size="12" fill="var(--accent)">input$anio</text>
+        <path d="M374 162 H268" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#arr-shy)"/><text x="320" y="154" text-anchor="middle" font-size="12" fill="var(--accent)">output$…</text>
+      </g>
+    </svg>
+    <figcaption>El mismo id une los extremos: "anio" ↔ input$anio y "grafica_edad" ↔ output$grafica_edad.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>Plantilla: <code>library(shiny); ui &lt;- fluidPage( ); server &lt;- function(input, output, session) { }; shinyApp(ui, server)</code>.</li>
+    <li><b>Entradas</b>: <code>sliderInput("mu", "Etiqueta", min, max, value, step)</code>, <code>selectInput("anio", "Año:", choices = sort(unique(df$Año)), selected = 2024)</code>, <code>numericInput</code>, <code>checkboxGroupInput</code>, <code>radioButtons</code>, <code>dateInput</code>. Su valor se lee como <code>input$id</code>.</li>
+    <li><b>Pares salida</b>: <code>plotOutput ↔ renderPlot</code>, <code>tableOutput ↔ renderTable</code>, <code>dataTableOutput ↔ renderDataTable</code>, <code>textOutput ↔ renderText</code>, <code>verbatimTextOutput ↔ renderPrint</code>, <code>uiOutput ↔ renderUI</code>, <code>imageOutput ↔ renderImage</code>, <code>leafletOutput ↔ renderLeaflet</code>.</li>
+    <li><b>Layouts</b>: <code>fluidPage(titlePanel(), sidebarLayout(sidebarPanel(), mainPanel()))</code>; o malla de <b>12 columnas</b>: <code>fluidRow(column(9, …), column(3, …))</code> — los anchos de una fila suman 12 (9+3, 6+6, 4+4+4). Marcado HTML: <code>h1()…h4()</code>, <code>p()</code>, <code>code()</code>.</li>
+    <li><b>Reactividad</b>: un dato filtrado que usan varias salidas se calcula una vez con <code>datos &lt;- reactive({ df %&gt;% filter(Año == input$anio) })</code> y se usa como <code>datos()</code>. <code>eventReactive(input$boton, …)</code> solo al dar clic.</li>
+    <li>Archivos multimedia (imágenes, audio, video): carpeta <b><code>www</code> abajo del directorio de la app</b> (P3#8). Una app distinta va en un directorio distinto. La app queda corriendo: hay que detenerla.</li>
+  </ol>
+  <details class="why"><summary>¿Por qué ui y server separados?</summary><p>La ui se manda una vez al navegador (HTML); el server es una sesión de R que espera eventos. Separar «cómo se ve» de «qué hace» permite que solo se recalcule lo que depende del input que cambió (programación reactiva). Por eso dentro del server no se escribe <code>print()</code>: se asigna a <code>output$id</code> el resultado de un <code>render*</code>.</p></details>
+  <div class="tradeoff"><strong>Costo / contraste:</strong> en el final, la gráfica de líneas (todas las tecnologías y años) no dependía del año elegido: está bien que no use <code>input$anio</code>, pero entonces podría resaltar el año seleccionado (<code>geom_vline(xintercept = input$anio)</code>) para que el cuadro de mando sea coherente. Las otras dos sí filtran por <code>input$anio</code>.</div>
+  <ul class="traps">
+    <li>Id de la ui distinto al del server (<code>plotOutput("graf")</code> vs <code>output$grafica</code>) → la gráfica nunca aparece, sin error.</li>
+    <li><code>output$x &lt;- ggplot(…)</code> sin <code>renderPlot({ })</code> → error «Unexpected gg output».</li>
+    <li>Leer <code>input$anio</code> fuera de un contexto reactivo (fuera de render/reactive) da error.</li>
+    <li>Las columnas de una <code>fluidRow</code> que suman más de 12 se van al siguiente renglón.</li>
+    <li>Error del final: columnas inexistentes (<code>InternetUrbano</code>) → <code>NULL</code> → «arguments imply differing number of rows: 2, 0». Verifica <code>names(df)</code>.</li>
+  </ul>
+  <details class="model"><summary>Respuesta modelo de examen (P3#7)</summary><p><code>library(shiny)</code> carga el paquete. <code>ui &lt;- fluidPage( … )</code> crea la interfaz de usuario: define la apariencia y disposición de los componentes y captura las entradas que selecciona el usuario (front-end). <code>server &lt;- function(input, output, session) { … }</code> define la funcionalidad: cómo reacciona la app a las interacciones, leyendo <code>input$id</code> y asignando resultados a <code>output$id</code> con funciones render (back-end). <code>shinyApp(ui, server)</code> toma ambos y crea la aplicación completa.</p></details>
+  <div class="exam">Preguntas: <span class="qref">F#P6</span> <span class="qref">P3#7</span> <span class="qref">P3#8</span> <span class="qref">Pres.9</span></div>
+  <details class="check"><summary>Ponte a prueba</summary><ol><li>Escribe de memoria el par de funciones para una tabla y para texto impreso.</li><li>¿Cómo divides una fila en 9 y 3 columnas?</li><li>¿Dónde van las imágenes de una app?</li></ol></details>
+</article>
+
+<article class="concept" id="c-int-dash" data-level="1" data-minutes="30">
+  <header>
+    <h3>Cuadros de mando: tipos, diseño y errores</h3>
+    <span class="badge lvl1">Nivel 1 · Imp 9</span>
+    <span class="badge time">30 min</span>
+    <label class="done"><input type="checkbox" data-track="c-int-dash"> Dominado</label>
+  </header>
+  <p class="tldr"><strong>En una frase:</strong> un cuadro de mando es la representación visual de la información más importante para alcanzar uno o varios objetivos, consolidada en <b>una sola pantalla</b> para monitorearse de un vistazo (Few, 2006); puede ser <b>estratégico</b>, <b>analítico</b> u <b>operacional</b>, y se diseña con simplicidad: lo más importante arriba a la izquierda.</p>
+  <div class="tablewrap"><table>
+    <tr><th></th><th>Estratégico</th><th>Analítico</th><th>Operacional</th></tr>
+    <tr><td>Objetivo</td><td>Ejecuta la estrategia</td><td>Optimiza procesos</td><td>Monitorea operaciones</td></tr>
+    <tr><td>Usuarios</td><td>Alta dirección</td><td>Gerencia / analistas</td><td>Supervisión</td></tr>
+    <tr><td>Información</td><td>Resumen</td><td>Resumen y detalle</td><td>Detallada (específica)</td></tr>
+    <tr><td>Interactividad</td><td>No</td><td>Sí (drill down)</td><td>Poca / sí</td></tr>
+    <tr><td>Actualización</td><td>Mensual / trimestral</td><td>Diaria / semanal</td><td>Tiempo real</td></tr>
+  </table></div>
+  <figure class="diagram">
+    <svg viewBox="0 0 640 170" role="img" aria-label="Pantalla dividida en cuatro cuadrantes: arriba izquierda máximo énfasis, arriba derecha y abajo izquierda énfasis medio, abajo derecha poca atención">
+      <g font-size="13" text-anchor="middle">
+        <rect x="160" y="10" width="160" height="70" fill="var(--accent)" opacity=".85"/><text x="240" y="40" fill="#fff" font-weight="700">Énfasis</text><text x="240" y="60" fill="#fff">KPI principal</text>
+        <rect x="320" y="10" width="160" height="70" fill="var(--accent)" opacity=".45"/><text x="400" y="50" fill="var(--ink)">Neutral</text>
+        <rect x="160" y="80" width="160" height="70" fill="var(--accent)" opacity=".45"/><text x="240" y="120" fill="var(--ink)">Neutral</text>
+        <rect x="320" y="80" width="160" height="70" fill="var(--accent)" opacity=".15"/><text x="400" y="120" fill="var(--ink)">Poca atención</text>
+        <text x="80" y="85" fill="var(--muted)">izq. → der.</text><text x="560" y="85" fill="var(--muted)">arriba → abajo</text>
+      </g>
+    </svg>
+    <figcaption>La narrativa fluye de izquierda a derecha y de arriba hacia abajo (lámina 10).</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>Antes de diseñar: ¿para quién?, ¿qué objetivos?, ¿qué información los cumple?, ¿se necesita interacción?, ¿entienden las métricas y los gráficos?, ¿hay contexto suficiente?, ¿qué visualizaciones transmiten mejor el mensaje? Empieza en <b>papel</b>.</li>
+    <li><b>Simplicidad</b>: menos es más; no más de <b>7 elementos</b> (memoria de trabajo) y ninguno que no se entienda en <b>5 segundos</b>.</li>
+    <li>Lo más importante <b>arriba a la izquierda</b> (o al centro), separado del resto; elementos relacionados juntos; muy pocas tonalidades (3–4); considera modo oscuro si se ve todo el día.</li>
+    <li>Información organizada, condensada (sumarizada: promedios, totales; y excepciones: lo importante ahora), específica para el público, con elementos pequeños pero claros. Usa KPI con <b>contexto</b> (meta, periodo anterior).</li>
+    <li><b>Errores comunes</b>: demasiada información, falta de contexto (un «780 alumnos» sin meta), mal uso del color, elementos complejos o inapropiados (gauges sin escala), variedad innecesaria de gráficas, exceder una pantalla.</li>
+  </ol>
+  <details class="why"><summary>Ejemplo del Tercer Parcial (P3#6)</summary><p>Centro de atención: la métrica más importante es el % resuelto en la primera llamada → <b>arriba a la izquierda: Elemento B</b> (KPI que se pone rojo si &lt; 50 %). Su contexto, el % resuelto en 1.ª, 2.ª, 3.ª llamada y no resueltas a lo largo del año → <b>arriba a la derecha: H</b>. La segunda métrica, tiempo medio de respuesta con alerta &gt; 60 s → <b>abajo a la izquierda: A</b>. Su detalle por día de la semana → <b>abajo a la derecha: C</b>.</p></details>
+  <ul class="traps">
+    <li>Estratégico: actualización esporádica (mensual). Operacional: tiempo real. Orientado a optimizar procesos: <b>analítico</b>. Requiere información detallada: <b>operacional</b> (P3#5).</li>
+    <li>Un cuadro de mando es ante todo una herramienta de comunicación: no gana el que tiene más indicadores.</li>
+  </ul>
+  <details class="model"><summary>Respuesta modelo de examen</summary><p>Un cuadro de mando reúne en una sola pantalla la información clave (KPI) para monitorear objetivos de un vistazo. El estratégico apoya a la alta dirección, muestra resúmenes, casi sin interacción, y se actualiza mensual o trimestralmente; el analítico sirve a la gerencia para entender qué pasó y por qué, combina resumen y detalle, es interactivo (drill down) y se actualiza diaria o semanalmente; el operacional monitorea operaciones en tiempo real con información simple y detallada que puede requerir atención inmediata. Se diseña con simplicidad: pocos elementos (≤ 7) comprensibles en 5 segundos, la métrica principal arriba a la izquierda, pocas tonalidades y contexto para cada indicador.</p></details>
+  <div class="exam">Preguntas: <span class="qref">P3#5</span> <span class="qref">P3#6</span> <span class="qref">F#P6</span> <span class="qref">F#P7</span> <span class="qref">Pres.10</span></div>
+  <details class="check"><summary>Ponte a prueba</summary><ol><li>¿Qué tipo de cuadro usa un supervisor de call center? ¿Con qué actualización?</li><li>Nombra 4 errores comunes de diseño.</li></ol></details>
+</article>
+
+<article class="concept" id="c-int-tableau" data-level="1" data-minutes="35">
+  <header>
+    <h3>Tableau: dimensiones y medidas, hojas, dashboard e historia</h3>
+    <span class="badge lvl1">Nivel 1 · Imp 8</span>
+    <span class="badge time">35 min</span>
+    <label class="done"><input type="checkbox" data-track="c-int-tableau"> Dominado</label>
+  </header>
+  <p class="tldr"><strong>En una frase:</strong> en Tableau arrastras campos a <b>Columnas</b> y <b>Filas</b>; las <b>dimensiones</b> (cualitativas, generalmente discretas) aparecen en <b>azul</b> y parten la vista en categorías, las <b>medidas</b> (numéricas, generalmente continuas) en <b>verde</b> y se agregan (SUMA por defecto); varias hojas se combinan en un <b>dashboard</b> y varios dashboards en una <b>historia</b>.</p>
+  <ol class="steps">
+    <li><b>Conectar</b> a la fuente (Excel, CSV) → arrastrar la tabla al lienzo → Hoja 1.</li>
+    <li><b>Azul = discreto</b> (crea encabezados, una celda por valor); <b>verde = continuo</b> (crea un eje). Una fecha puede ser discreta (YEAR como encabezado) o continua (eje de tiempo).</li>
+    <li>Tableau elige gráfica automáticamente («Mostrarme»): fecha en columnas + ventas en filas → línea; agregar Categoría cambia la vista (líneas por categoría o paneles).</li>
+    <li><b>Tarjeta Marcas</b>: tipo de marca (barra, línea, círculo, área…) y canales: Color, Tamaño, Texto/Etiqueta, Detalle, Información sobre herramientas (tooltip).</li>
+    <li><b>Filtros</b> (clic derecho → Mostrar filtro), <b>campos calculados</b> (p. ej., categoría de presupuesto <code>IF [TV] &lt; 40 THEN "Low" ELSEIF [TV] &lt; 70 THEN "Med" ELSE "High" END</code>), <b>grupos</b>, <b>líneas de tendencia</b> (Análisis → Línea de tendencia lineal, muestra R² y p-valor).</li>
+    <li><b>Dashboard</b>: arrastrar hojas a una cuadrícula, agregar filtros que actúan sobre todas, usar hojas como filtro. <b>Historia</b>: secuencia de puntos (cada uno una hoja o dashboard) para presentar hallazgos.</li>
+    <li><b>Tableau Public vs Desktop</b>: en Public las visualizaciones <b>solo se guardan en la nube y son públicas</b> (P3#9); Desktop guarda localmente y se conecta a más fuentes.</li>
+  </ol>
+  <details class="why"><summary>El dashboard del final (pregunta 7)</summary><p>Con datos de presupuesto en TV, tipo de influencer y ventas se pidieron cuatro hojas: (1) barras horizontales de ventas por categoría de presupuesto TV (Low/Med/High, un campo calculado o grupo, con suma de ventas); (2) cajas de ventas por tipo de influencer (Macro, Mega, Micro, Nano) — en Tableau: dimensión en columnas, medida desagregada (Análisis → desactivar Agregar medidas) y «Mostrarme → diagrama de caja»; (3) dispersión TV vs Sales con línea de tendencia; (4) histograma de residuales de la regresión lineal (campo calculado residual = [Sales] − predicción, luego Mostrarme → histograma, que crea bins). Las cuatro hojas se combinan en un dashboard.</p></details>
+  <ul class="traps">
+    <li>Si arrastras una medida y ves un solo punto o barra: está agregada (SUM). Para dispersión de todos los registros: desactiva Agregar medidas o pon un ID en Detalle.</li>
+    <li>Agregar una dimensión en Columnas o Filas cambia el tipo de gráfica porque cambia la estructura de llaves; Tableau re-elige la marca.</li>
+    <li>36 subcategorías en una vista es demasiado: filtra, usa color para resaltar ganancias negativas y ordena.</li>
+  </ul>
+  <details class="model"><summary>Respuesta modelo de examen (P3#10)</summary><p>Las dimensiones son variables con valores cualitativos, generalmente discretos (región, categoría, nombre); sirven para segmentar y crean encabezados. Las medidas son variables numéricas o cuantitativas, generalmente continuas, que se pueden agregar y usar en cálculos (ventas, ganancia); crean ejes. En Tableau las dimensiones se reconocen por los óvalos o «píldoras» azules y las medidas por las verdes (más precisamente, azul = discreto y verde = continuo).</p></details>
+  <div class="exam">Preguntas: <span class="qref">F#P7</span> <span class="qref">P3#9</span> <span class="qref">P3#10</span> <span class="qref">Pr10</span></div>
+  <details class="check"><summary>Ponte a prueba</summary><ol><li>¿De qué color es una medida y qué hace Tableau con ella al arrastrarla?</li><li>¿Cómo harías el histograma de residuales en Tableau?</li><li>Diferencia entre dashboard e historia.</li></ol></details>
+</article>
+
+</div></div>
+</section>

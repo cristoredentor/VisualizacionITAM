@@ -1,0 +1,278 @@
+<section class="panel" id="p-fund" role="tabpanel" aria-labelledby="tab-fund" data-block="fund">
+  <div class="layout"><nav class="toc" aria-label="Conceptos de fundamentos"></nav><div class="content"><div class="toc-mobile"></div>
+<h2 class="block-title">Fundamentos y percepción</h2>
+<p class="block-intro">Fuente: presentaciones 0 «Generalidades», 1 «Conceptos generales» y 2 «Recomendaciones», y la guía del Primer Parcial (P1#1–P1#10). Es la teoría que más se pregunta en opción múltiple: tipos de datos, marcadores y canales, expresividad y efectividad, paletas y recomendaciones. En el final no hay pregunta teórica directa, pero <strong>cada gráfica del práctico se califica con estas reglas</strong> (títulos, ejes, color, escala en cero).</p>
+
+<article class="concept" id="c-fund-datos" data-level="1" data-minutes="20">
+  <header>
+    <h3>Tipos de datos: categórico, ordinal y cuantitativo</h3>
+    <span class="badge lvl1">Nivel 1 · Imp 9</span>
+    <span class="badge time">20 min</span>
+    <label class="done"><input type="checkbox" data-track="c-fund-datos"> Dominado</label>
+  </header>
+  <p class="tldr"><strong>En una frase:</strong> el tipo de un atributo no depende de si «parece número», sino de <em>qué operaciones tienen sentido</em>: si solo puedes decir igual/distinto es <b>categórico</b>, si además puedes ordenar es <b>ordinal</b>, y si además puedes restar o promediar es <b>cuantitativo</b>.</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 640 200" role="img" aria-label="Escalera de tipos de dato: categórico permite igualdad, ordinal agrega orden, cuantitativo agrega aritmética">
+      <g font-size="13">
+        <rect x="10" y="130" width="200" height="56" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+        <text x="110" y="153" text-anchor="middle" fill="var(--ink)" font-weight="600">Categórico (nominal)</text>
+        <text x="110" y="173" text-anchor="middle" fill="var(--muted)">= ≠ · agrupar</text>
+        <rect x="220" y="75" width="200" height="56" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+        <text x="320" y="98" text-anchor="middle" fill="var(--ink)" font-weight="600">Ordinal</text>
+        <text x="320" y="118" text-anchor="middle" fill="var(--muted)">+ orden: &lt; &gt; · ranking</text>
+        <rect x="430" y="20" width="200" height="56" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+        <text x="530" y="43" text-anchor="middle" fill="var(--ink)" font-weight="600">Cuantitativo</text>
+        <text x="530" y="63" text-anchor="middle" fill="var(--muted)">+ aritmética: − ÷ promedio</text>
+        <text x="110" y="120" text-anchor="middle" fill="var(--muted)">país, NSS, color</text>
+        <text x="320" y="65" text-anchor="middle" fill="var(--muted)">prioridad 1-Urge…5-Baja, talla</text>
+        <text x="530" y="98" text-anchor="middle" fill="var(--muted)">edad, precio, margen</text>
+      </g>
+    </svg>
+    <figcaption>Cada escalón hereda las operaciones del anterior. Las fechas son ordenadas y, como intervalo de tiempo, cuantitativas.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>Pregunta 1: ¿tiene sentido decir que un valor es «mayor» que otro? Si no → <b>categórico</b> (nominal). Puede tener jerarquías (país → estado → municipio), pero no orden.</li>
+    <li>Pregunta 2: ¿tiene sentido restar o promediar? Si no, pero sí ordenar → <b>ordinal</b> (prioridad «1-Urge, 2-Alta…», nivel de estudios, corte del diamante Fair &lt; … &lt; Ideal).</li>
+    <li>Si sí → <b>cuantitativo</b>: binario, discreto o continuo; escalar (edad), vector (posición 3D) o tensor (matriz).</li>
+    <li>En R, los categóricos y ordinales se guardan como <code>factor</code> (con <code>ordered = TRUE</code> para los ordinales). <code>as.factor(Año)</code> convierte un número en categoría: útil para colorear años, como en la práctica de tornados.</li>
+  </ol>
+  <details class="why"><summary>¿Por qué importa?</summary><p>El tipo de dato decide el canal visual (siguiente tarjeta): un dato categórico no debe insinuar orden (no lo codifiques con saturación de claro a oscuro) y uno ordenado sí debe verse ordenado. Por eso es la primera pregunta del parcial: si te equivocas en el tipo, te equivocas en toda la gráfica. También explica por qué ggplot usa <code>scale_x_discrete()</code> o <code>scale_x_continuous()</code> según la columna.</p></details>
+  <div class="tradeoff"><strong>Costo / contraste:</strong> Un código de identificación (NSS, CURP, código postal, número telefónico) está hecho de dígitos, pero promediarlo no significa nada: es <b>categórico</b>. Aunque los dígitos 3–4 del NSS indiquen el año de alta, el NSS como un todo solo identifica a la persona; esa parte, extraída, sí sería ordenada.</div>
+  <ul class="traps">
+    <li>«Es número → es cuantitativo»: no. El NSS, el Id de orden o la clave de estado son categóricos.</li>
+    <li>La clase de R para categóricos es <code>factor</code>, no «categorical», «string» ni «dummy» (P1#2).</li>
+    <li>Ítem = entidad (paciente, auto, ciudad, fila); atributo = variable o dimensión (columna). Tabla plana: una llave; multidimensional: varias llaves.</li>
+    <li>La <b>semántica</b> (el significado real de los datos, los encabezados) suele venir como metadatos: sin ella los datos aislados no tienen sentido.</li>
+  </ul>
+  <details class="model"><summary>Respuesta modelo de examen</summary><p>P1#1: El NSS debe considerarse una variable <b>categórica</b> (nominal). Aunque está formado por dígitos, su función es identificar de manera única a una persona: no tiene sentido sumarlo, promediarlo ni decir que un NSS es «mayor» que otro. Que algunos dígitos codifiquen el año de alta o de nacimiento no cambia esto: el número completo es un identificador. Si se extrajeran esos dígitos como variable aparte, «año de nacimiento» sí sería ordenada/cuantitativa.</p></details>
+  <div class="exam">Preguntas: <span class="qref">P1#1</span> <span class="qref">P1#2</span> <span class="qref">Pres.1 lám. 20–23</span></div>
+  <details class="check"><summary>Ponte a prueba</summary><ol><li>Clasifica: código postal, temperatura en °C, talla (S, M, L), fecha de embarque, margen de base 0.55.</li><li>¿Qué hace <code>as.factor(yr)</code> en un mapa de tornados y por qué cambia la leyenda?</li><li>¿Cuál es la diferencia entre un ítem y un atributo?</li></ol></details>
+</article>
+
+<article class="concept" id="c-fund-marcas" data-level="1" data-minutes="25">
+  <header>
+    <h3>Marcadores y canales visuales</h3>
+    <span class="badge lvl1">Nivel 1 · Imp 10</span>
+    <span class="badge time">25 min</span>
+    <label class="done"><input type="checkbox" data-track="c-fund-marcas"> Dominado</label>
+  </header>
+  <p class="tldr"><strong>En una frase:</strong> un <b>marcador</b> es el elemento geométrico que representa un ítem (punto 0D, línea 1D, área 2D) y un <b>canal</b> es la propiedad del marcador que codifica un atributo (posición, longitud, tamaño, tonalidad, forma…).</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 640 210" role="img" aria-label="Cuatro paneles: un canal (posición vertical), dos canales (vertical y horizontal), tres (más tonalidad) y cuatro (más tamaño)">
+      <g font-size="12" fill="var(--ink)">
+        <g transform="translate(10,10)"><rect width="140" height="140" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+          <circle cx="40" cy="100" r="5" fill="var(--line)"/><circle cx="70" cy="60" r="5" fill="var(--line)"/><circle cx="100" cy="80" r="5" fill="var(--line)"/>
+          <text x="70" y="165" text-anchor="middle">1 canal</text><text x="70" y="182" text-anchor="middle" fill="var(--muted)">pos. vertical</text></g>
+        <g transform="translate(170,10)"><rect width="140" height="140" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+          <circle cx="25" cy="110" r="5" fill="var(--line)"/><circle cx="60" cy="70" r="5" fill="var(--line)"/><circle cx="115" cy="35" r="5" fill="var(--line)"/><circle cx="90" cy="85" r="5" fill="var(--line)"/>
+          <text x="70" y="165" text-anchor="middle">2 canales</text><text x="70" y="182" text-anchor="middle" fill="var(--muted)">+ pos. horizontal</text></g>
+        <g transform="translate(330,10)"><rect width="140" height="140" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+          <circle cx="25" cy="110" r="5" fill="var(--d-win)"/><circle cx="60" cy="70" r="5" fill="var(--d-linux)"/><circle cx="115" cy="35" r="5" fill="var(--d-win)"/><circle cx="90" cy="85" r="5" fill="var(--d-k8s)"/>
+          <text x="70" y="165" text-anchor="middle">3 canales</text><text x="70" y="182" text-anchor="middle" fill="var(--muted)">+ tonalidad</text></g>
+        <g transform="translate(490,10)"><rect width="140" height="140" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+          <circle cx="25" cy="110" r="5" fill="var(--d-win)" opacity=".8"/><circle cx="60" cy="70" r="14" fill="var(--d-linux)" opacity=".8"/><circle cx="115" cy="35" r="9" fill="var(--d-win)" opacity=".8"/><circle cx="90" cy="85" r="18" fill="var(--d-k8s)" opacity=".8"/>
+          <text x="70" y="165" text-anchor="middle">4 canales</text><text x="70" y="182" text-anchor="middle" fill="var(--muted)">+ tamaño (área) = burbujas</text></g>
+      </g>
+    </svg>
+    <figcaption>Lámina 36 de «Conceptos generales». El marcador sigue siendo el punto; lo que se agregan son canales.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li><b>Marcadores para ítems:</b> puntos (0D), líneas (1D), áreas (2D). Los volúmenes (3D) casi nunca se usan.</li>
+    <li><b>Marcadores para enlaces</b> (redes y árboles): <i>conexión</i> (una línea entre nodos) y <i>contención</i> (un área que encierra a otra, como en el treemap).</li>
+    <li><b>Canales de magnitud</b> (para datos ordenados): posición, longitud, ángulo, área, luminosidad/saturación, profundidad, volumen.</li>
+    <li><b>Canales de identidad</b> (para categorías): posición espacial (región), tonalidad, forma, movimiento.</li>
+    <li>Para describir una gráfica en el examen di siempre: <i>marcador → qué canal → para qué atributo</i>.</li>
+  </ol>
+  <details class="why"><summary>¿Por qué existe este vocabulario?</summary><p>Permite analizar cualquier gráfica (incluso una nueva) con las mismas piezas, y comparar diseños: dos gráficas que muestran lo mismo pueden usar canales distintos, y unos canales se leen mejor que otros (tarjeta de efectividad). En ggplot2 los canales son exactamente las <i>estéticas</i> de <code>aes()</code>: <code>x</code>, <code>y</code>, <code>color</code>, <code>size</code>, <code>shape</code>, <code>alpha</code>.</p></details>
+  <div class="tradeoff"><strong>Costo / contraste:</strong> Las barras apiladas usan un <b>glifo</b> (marcador compuesto por varios marcadores): la longitud total codifica el total y cada segmento una parte, pero solo el primer segmento está alineado. La <b>codificación redundante</b> (longitud + color para lo mismo) refuerza el mensaje, pero gasta canales que ya no puedes usar para otra cosa.</div>
+  <ul class="traps">
+    <li>En una gráfica de burbujas el marcador es <b>uno</b>: el punto (o círculo). No son «tres marcadores».</li>
+    <li>El tamaño de la burbuja codifica con el <b>área</b>, no con el radio: en ggplot <code>scale_size()</code> escala el área; <code>scale_radius()</code>, el radio.</li>
+    <li>En la gráfica de pastel el marcador es un área y el canal es el <b>ángulo</b> (y el área).</li>
+  </ul>
+  <details class="model"><summary>Respuesta modelo de examen</summary><p>P1#3: En la gráfica de burbujas el <b>marcador</b> es el punto (un círculo por país). Se usan tres <b>canales</b>: la posición horizontal codifica el PIB per cápita y la posición vertical la esperanza de vida, ambos cuantitativos, y la posición es el canal más preciso, así que sirve para ver la relación (correlación) entre las dos variables más importantes. El <b>tamaño (área)</b> del círculo codifica la población, un tercer atributo cuantitativo que se percibe con menos precisión, por lo que solo sirve para comparar órdenes de magnitud. Si además el color indicara el continente, sería un canal de identidad (tonalidad) para un atributo categórico.</p></details>
+  <div class="exam">Preguntas: <span class="qref">P1#3</span> <span class="qref">Pres.1 lám. 31–36</span> <span class="qref">Pres.4 lám. 19</span></div>
+  <details class="check"><summary>Ponte a prueba</summary><ol><li>En un mapa de calor (geom_tile), ¿cuál es el marcador y qué canales usa?</li><li>¿Qué canales usa una gráfica de barras apiladas y para qué atributos?</li><li>Escribe el <code>aes()</code> de ggplot para una gráfica de burbujas de gapminder.</li></ol></details>
+</article>
+
+<article class="concept" id="c-fund-expr" data-level="1" data-minutes="30">
+  <header>
+    <h3>Expresividad y efectividad: el ranking de canales</h3>
+    <span class="badge lvl1">Nivel 1 · Imp 10</span>
+    <span class="badge time">30 min</span>
+    <label class="done"><input type="checkbox" data-track="c-fund-expr"> Dominado</label>
+  </header>
+  <p class="tldr"><strong>En una frase:</strong> <b>expresividad</b> = el canal muestra toda la información del atributo <i>y solo esa</i> (lo ordenado se ve ordenado, lo categórico no insinúa orden); <b>efectividad</b> = la importancia del atributo coincide con la precisión del canal (lo más importante va en posición).</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 640 250" role="img" aria-label="Ranking de canales: para magnitud, posición en escala común, posición no alineada, longitud, ángulo, área, profundidad, luminosidad, curvatura y volumen; para identidad, región espacial, tonalidad, movimiento y forma">
+      <defs><marker id="arr-expr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
+      <g font-size="13" fill="var(--ink)">
+        <text x="20" y="22" font-weight="600">Magnitud (datos ordenados)</text>
+        <text x="20" y="46">1. Posición en escala común</text>
+        <text x="20" y="66">2. Posición en escala no alineada</text>
+        <text x="20" y="86">3. Longitud</text>
+        <text x="20" y="106">4. Ángulo / inclinación</text>
+        <text x="20" y="126">5. Área (2D)</text>
+        <text x="20" y="146">6. Profundidad (3D)</text>
+        <text x="20" y="166">7. Luminosidad / saturación</text>
+        <text x="20" y="186">8. Curvatura</text>
+        <text x="20" y="206">9. Volumen (3D)</text>
+        <text x="360" y="22" font-weight="600">Identidad (categorías)</text>
+        <text x="360" y="46">1. Región espacial</text>
+        <text x="360" y="66">2. Tonalidad (hue)</text>
+        <text x="360" y="86">3. Movimiento</text>
+        <text x="360" y="106">4. Forma</text>
+        <line x1="290" y1="40" x2="290" y2="205" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr-expr)"/>
+        <text x="300" y="60" font-size="12" fill="var(--muted)">más</text><text x="300" y="200" font-size="12" fill="var(--muted)">menos</text>
+        <text x="20" y="238" font-size="12" fill="var(--muted)">En ambos casos la posición va primero (Munzner, lám. 40–41)</text>
+      </g>
+    </svg>
+    <figcaption>De arriba hacia abajo: menor precisión. Para identidad, la tonalidad es buena; para magnitud, no.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li><b>Expresividad</b> (alinear tipo de canal con tipo de dato): datos ordenados → canal de magnitud; datos categóricos → canal de identidad.</li>
+    <li><b>Efectividad</b> (prominencia = importancia): el atributo más importante va al canal más preciso. La efectividad se mide con cuatro criterios:</li>
+    <li><b>Exactitud</b>: qué tan preciso es el juicio (ley de Stevens: la longitud se percibe casi lineal, el área y el volumen se subestiman).</li>
+    <li><b>Discriminación</b>: cuántos niveles distinguimos (el grosor de línea solo da 3–4 niveles; necesitas al menos tantos niveles como valores).</li>
+    <li><b>Separabilidad</b>: si un canal interfiere con otro. Posición + tonalidad: separables; tamaño + tonalidad: poca interferencia; ancho + alto o rojo + verde: integrados (se perciben como uno solo).</li>
+    <li><b>Resaltado (pop-out)</b>: un ítem diferente salta a la vista a nivel pre-atentivo si no hay interferencia; la velocidad no depende del número de distractores.</li>
+  </ol>
+  <details class="why"><summary>¿Por qué existe?</summary><p>El sistema perceptual hace juicios <b>relativos, no absolutos</b>, y cada canal se percibe con distinta precisión. Si pones el atributo clave en el área de un círculo o en el ángulo de un pastel, el lector compara mal. La escala empírica (Cleveland y McGill, Heer y Bostock) ordena los canales: elegir bien es la diferencia entre una gráfica que se entiende en 5 segundos y una que engaña.</p></details>
+  <div class="tradeoff"><strong>Costo / contraste:</strong> La efectividad «no es una fórmula ni es determinista»: depende de la madurez analítica, la habilidad perceptual, los gustos y el contexto del público. Por eso en el examen justifica con el ranking y con el público.</div>
+  <ul class="traps">
+    <li><b>Expresiva pero no efectiva:</b> codificar un dato cuantitativo importante con el área de círculos o con la saturación. Es expresiva (sí se ve ordenado: más grande = más) pero no efectiva (el área se compara mal). Otro: un pastel de 12 rebanadas.</li>
+    <li><b>No expresiva:</b> codificar un dato categórico con saturación (insinúa orden que no existe) o un dato ordenado con tonalidad (¿el verde es más que el amarillo?).</li>
+    <li>P1#7: la tonalidad <b>no</b> sirve para magnitudes porque percibimos valores relativos, no absolutos: la percepción del color depende del contexto. Que la longitud de onda sea un número no importa.</li>
+  </ul>
+  <details class="model"><summary>Respuesta modelo de examen</summary><p>P1#5: La <b>expresividad</b> exige que la codificación muestre toda la información del atributo y solo esa: los datos ordenados deben percibirse ordenados y los categóricos no deben insinuar un orden. La <b>efectividad</b> exige que el atributo más importante use el canal que se percibe con más precisión (posición &gt; longitud &gt; ángulo &gt; área &gt; color). Ejemplo expresivo pero no efectivo: mostrar el PIB de 10 países con círculos cuya <i>área</i> es proporcional al PIB. Es expresivo porque el área es un canal de magnitud y el orden se conserva, pero no es efectivo: la ley de Stevens dice que el área se subestima y comparamos mal tamaños; una gráfica de barras ordenada (longitud alineada) transmite lo mismo con mucha más exactitud.</p></details>
+  <div class="exam">Preguntas: <span class="qref">P1#5</span> <span class="qref">P1#7</span> <span class="qref">Pres.1 lám. 37–51</span></div>
+  <details class="check"><summary>Ponte a prueba</summary><ol><li>Da un ejemplo de codificación no expresiva y explica por qué.</li><li>¿Por qué ancho + alto de un rectángulo es una mala combinación para dos atributos distintos?</li><li>Ordena: área, longitud, posición común, ángulo, saturación.</li></ol></details>
+</article>
+
+<article class="concept" id="c-fund-percep" data-level="2" data-minutes="20">
+  <header>
+    <h3>Percepción: pre-atención, memoria, Stevens y Weber</h3>
+    <span class="badge lvl2">Nivel 2 · Imp 6</span>
+    <span class="badge time">20 min</span>
+    <label class="done"><input type="checkbox" data-track="c-fund-percep"> Dominado</label>
+  </header>
+  <p class="tldr"><strong>En una frase:</strong> vemos en dos velocidades: una <b>pre-atentiva</b> (menos de 250 ms, en paralelo, detecta color, forma, movimiento, posición) y una consciente limitada por la <b>memoria de trabajo</b> (4–5 bloques, unos segundos); una buena gráfica pone el mensaje en la primera y no satura la segunda.</p>
+  <ol class="steps">
+    <li><b>Memoria icónica</b>: fracciones de segundo, inconsciente, pre-atentiva; solo reconoce (color y ubicación 2D).</li>
+    <li><b>Memoria de trabajo</b>: 4–5 elementos visuales, unos segundos, atentiva (aprender, entender) → evita saturar la imagen. Por eso «no más de 7 widgets» en un cuadro de mando y leyendas cortas.</li>
+    <li><b>Memoria de largo plazo</b>: recordar, reconocer, identificar patrones.</li>
+    <li><b>Ley de potencia de Stevens</b>: S = I<sup>N</sup>. Longitud N≈1 (lineal, exacta); área y volumen N&lt;1 (se subestiman). Para mostrar 1:4, la longitud funciona; el área y el volumen engañan.</li>
+    <li><b>Ley de Weber</b>: la diferencia perceptible es proporcional al estímulo de fondo. Comparar dos rectángulos rellenos 1:9 es difícil; si se compara la parte blanca (1:2) contra un marco común es fácil → usa escalas y marcos comunes.</li>
+    <li><b>Luminancia contextual</b>: el mismo gris parece más claro u oscuro según su entorno → el color no es un canal absoluto.</li>
+  </ol>
+  <details class="why"><summary>¿Por qué visualizar?</summary><p>El sistema visual ocupa ~50 % del cerebro y ~70 % de la información que recibimos es visual: es un canal de enorme ancho de banda que procesa en paralelo. La pre-atención se ralentiza si se mezclan varias características (por ejemplo, buscar «círculo rojo» entre círculos azules y cuadrados rojos es búsqueda en serie). El cuarteto de Anscombe muestra que cuatro datasets con la misma media, desviación, correlación (0.82) y recta (y = 0.5x + 3) son totalmente distintos al graficarlos.</p></details>
+  <ul class="traps">
+    <li>Percibimos el mundo en «2.05D»: mucha información en el plano, poca en profundidad → razón de fondo contra el 3D.</li>
+    <li>Resaltar con un canal funciona solo si los demás ítems no lo usan: si todo está en color, nada resalta.</li>
+  </ul>
+  <details class="model"><summary>Respuesta modelo de examen</summary><p>El procesamiento pre-atentivo identifica en menos de 250 ms diferencias de color, forma, orientación, tamaño o movimiento, en paralelo y sin esfuerzo, siempre que el ítem difiera en un solo canal. La memoria de trabajo, en cambio, solo retiene 4–5 bloques durante unos segundos. Por eso una gráfica debe codificar lo importante con canales que resalten pre-atentivamente y limitar el número de series, colores y elementos para no saturar la memoria de trabajo.</p></details>
+  <div class="exam">Preguntas: <span class="qref">Pres.1 lám. 4–9, 43–52</span> <span class="qref">P1#7 (contexto)</span></div>
+  <details class="check"><summary>Ponte a prueba</summary><ol><li>¿Qué dice la ley de Stevens sobre el volumen?</li><li>¿Qué enseña el cuarteto de Anscombe?</li><li>¿Por qué un marco común mejora una comparación (Weber)?</li></ol></details>
+</article>
+
+<article class="concept" id="c-fund-color" data-level="1" data-minutes="20">
+  <header>
+    <h3>Color y paletas: secuencial, divergente, cualitativa</h3>
+    <span class="badge lvl1">Nivel 1 · Imp 9</span>
+    <span class="badge time">20 min</span>
+    <label class="done"><input type="checkbox" data-track="c-fund-color"> Dominado</label>
+  </header>
+  <p class="tldr"><strong>En una frase:</strong> la paleta se elige por el tipo de dato: <b>secuencial</b> para cantidades u orden (claro → oscuro), <b>divergente</b> para desviaciones arriba/abajo de un punto medio (con color neutro al centro) y <b>cualitativa</b> para categorías sin orden.</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 640 170" role="img" aria-label="Tres paletas: secuencial de azul claro a oscuro, divergente de naranja a gris a azul, cualitativa con colores distintos">
+      <g font-size="13" fill="var(--ink)">
+        <text x="10" y="30" font-weight="600">Secuencial</text>
+        <g transform="translate(150,14)"><rect width="60" height="24" fill="#eff3ff"/><rect x="60" width="60" height="24" fill="#bdd7e7"/><rect x="120" width="60" height="24" fill="#6baed6"/><rect x="180" width="60" height="24" fill="#3182bd"/><rect x="240" width="60" height="24" fill="#08519c"/></g>
+        <text x="470" y="30" fill="var(--muted)">«Blues»: tasas, conteos</text>
+        <text x="10" y="80" font-weight="600">Divergente</text>
+        <g transform="translate(150,64)"><rect width="60" height="24" fill="#e66101"/><rect x="60" width="60" height="24" fill="#fdb863"/><rect x="120" width="60" height="24" fill="#f7f7f7" stroke="var(--border)"/><rect x="180" width="60" height="24" fill="#b2abd2"/><rect x="240" width="60" height="24" fill="#5e3c99"/></g>
+        <text x="470" y="80" fill="var(--muted)">«PuOr»: anomalía de T°</text>
+        <text x="10" y="130" font-weight="600">Cualitativa</text>
+        <g transform="translate(150,114)"><rect width="60" height="24" fill="#1b9e77"/><rect x="60" width="60" height="24" fill="#d95f02"/><rect x="120" width="60" height="24" fill="#7570b3"/><rect x="180" width="60" height="24" fill="#e7298a"/><rect x="240" width="60" height="24" fill="#66a61e"/></g>
+        <text x="470" y="130" fill="var(--muted)">«Dark2»: operador, red</text>
+        <text x="10" y="162" font-size="12" fill="var(--muted)">ColorBrewer: scale_fill_brewer(palette = "Blues" | "PuOr" | "Dark2")</text>
+      </g>
+    </svg>
+    <figcaption>Fuente de la clasificación: Wimberly, «Geographic Data Science with R» (lám. 8 de Recomendaciones).</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>Datos ordenados (mapas de calor, coropletas) → no uses tonalidad; usa <b>saturación/luminosidad</b> (cantidad de blanco mezclada con un tono).</li>
+    <li>Desviación de un promedio, valores positivos y negativos, cambio vs. año base → <b>divergente</b>, neutro en el centro (P1#4).</li>
+    <li>Categorías → <b>cualitativa</b>, máximo 6–12 tonalidades fácilmente distinguibles.</li>
+    <li>Objetos pequeños (puntos, líneas) necesitan colores más intensos que los grandes (barras): mantén versión suave, media y brillante de la paleta; la brillante solo para resaltar.</li>
+    <li>Considera daltonismo (~10 % de hombres, ~1 % de mujeres), impresión en blanco y negro, contraste del texto y significado cultural del color. Para público adulto: tonos suaves.</li>
+  </ol>
+  <details class="why"><summary>¿Por qué no tonalidad para cantidades?</summary><p>La tonalidad no tiene un orden perceptual natural (¿qué es «mayor», verde o amarillo?) y su percepción depende del contexto: es un canal de <i>identidad</i>, no de magnitud. La luminosidad sí se percibe ordenada, aunque con poca discriminación (pocos niveles), por eso las coropletas se agrupan en 5–7 clases.</p></details>
+  <div class="tradeoff"><strong>En ggplot:</strong> discreto → <code>scale_fill_brewer(palette="Blues")</code> o <code>scale_fill_manual(values=c(...))</code>; continuo → <code>scale_fill_distiller()</code> o <code>scale_fill_gradient(low="white", high="steelblue")</code>; divergente continuo → <code>scale_fill_gradient2(midpoint=0)</code>; continuo agrupado en clases → <code>scale_fill_fermenter()</code>. En Leaflet: <code>colorNumeric</code>, <code>colorBin</code>, <code>colorQuantile</code>, <code>colorFactor</code>.</div>
+  <ul class="traps">
+    <li>«Paleta estándar» no es un tipo de paleta (distractor de P1#4).</li>
+    <li>Usar el arcoíris (rainbow) para datos ordenados: no es expresivo y crea bordes falsos.</li>
+    <li>En el final (P5) la coropleta usó <code>scale_fill_brewer(palette = "Blues")</code> después de <code>cut()</code>: brewer es para datos <b>discretos</b>; sin <code>cut()</code>, sobre un numérico, da error. Para continuos: <code>scale_fill_distiller</code>.</li>
+  </ul>
+  <details class="model"><summary>Respuesta modelo de examen</summary><p>Para la desviación de la temperatura respecto a un promedio histórico la paleta adecuada es la <b>divergente</b>: tiene un color neutro en el punto medio (desviación cero) y dos tonos que se intensifican hacia valores por encima (más cálido) y por debajo (más frío) del promedio. Una secuencial ocultaría el signo y una cualitativa no comunica orden.</p></details>
+  <div class="exam">Preguntas: <span class="qref">P1#4</span> <span class="qref">F#P5</span> <span class="qref">P3#2 (Leaflet)</span></div>
+  <details class="check"><summary>Ponte a prueba</summary><ol><li>¿Qué paleta usarías para tasa de alfabetización por estado? ¿Y para el partido ganador por estado?</li><li>¿Qué diferencia hay entre scale_fill_brewer y scale_fill_distiller?</li><li>¿Por qué los puntos deben ser más intensos que las barras?</li></ol></details>
+</article>
+
+<article class="concept" id="c-fund-reco" data-level="1" data-minutes="30">
+  <header>
+    <h3>Recomendaciones: 3D, escala, data-ink, orden y Shneiderman</h3>
+    <span class="badge lvl1">Nivel 1 · Imp 9</span>
+    <span class="badge time">30 min</span>
+    <label class="done"><input type="checkbox" data-track="c-fund-reco"> Dominado</label>
+  </header>
+  <p class="tldr"><strong>En una frase:</strong> muestra los datos con precisión y sin ruido: 2D antes que 3D, barras que empiezan en cero, poca tinta que no sea dato, categorías ordenadas, títulos y ejes que se expliquen solos, y la información de lo general a lo particular.</p>
+  <ol class="steps">
+    <li><b>3D solo si es estrictamente necesario</b>: oculta elementos (oclusión), distorsiona por perspectiva, hace muy difícil estimar magnitudes y gasta espacio con baja proporción data-ink. Percibimos en «2.05D».</li>
+    <li><b>Escala</b>: en barras (y líneas que comparan magnitudes) el eje empieza en <b>cero</b>; no mezcles escalas a conveniencia. A veces sí conviene cambiar la escala (logarítmica para crecimiento exponencial, como la ley de Moore) — dando contexto.</li>
+    <li><b>Data-ink ratio</b> (Tufte): minimiza la tinta que no es dato (fondos, rejillas fuertes, bordes, efectos). «La perfección se alcanza no cuando no queda nada que agregar, sino cuando no queda nada que quitar» (Saint-Exupéry). En ggplot: <code>theme_minimal()</code>, <code>theme_bw()</code>.</li>
+    <li><b>Ordena</b> (ranking): barras de mayor a menor para comparar; horizontales si son muchas categorías o etiquetas largas.</li>
+    <li><b>Etiquetado</b>: gráficas autocontenidas (título, subtítulo, ejes con unidades, leyenda con nombre útil). Anotaciones solo si fortalecen el mensaje.</li>
+    <li><b>Mantra de Shneiderman</b>: <i>Overview first, zoom and filter, then details on demand</i> (+ relate, history, extract).</li>
+    <li><b>Funcionalidad antes que forma</b>: primero que comunique, luego la estética (la filosofía de ggplot: capas que se agregan).</li>
+    <li><b>Relación de aspecto</b> proporcional a la tasa de cambio que quieres mostrar: ni muy alta y angosta (exagera) ni muy larga y corta (aplana).</li>
+    <li>Categorías: identifícalas en este orden de preferencia: posición 2D → color → forma → patrón. «Less is more»: pocas series por gráfica; si son muchas, facetas (<code>facet_wrap</code>).</li>
+  </ol>
+  <details class="why"><summary>Principios de Stephen Few</summary><p>Una buena visualización (1) se basa en buenos datos (verifica fuentes), (2) llama la atención (estética, no sobrecargada, pensada en el público), (3) representa los datos con precisión y (4) muestra la cantidad adecuada de información: «no se trata de simplificar sino de clarificar». Las máximas de Grice aplican igual: cantidad (lo necesario, no más), calidad (no comuniques lo que crees falso o sin evidencia), relevancia y forma (breve, clara, ordenada, sin ambigüedad).</p></details>
+  <div class="tradeoff"><strong>Costo / contraste:</strong> La recomendación de «2D si es necesario» aplica también a redes: dibujar un grafo nodo-enlace solo vale la pena si la topología importa; si el objetivo es leer texto, una lista o tabla es más densa.</div>
+  <ul class="traps">
+    <li>P1#6: las razones contra el 3D son <b>ocultamiento</b>, <b>dificultad para estimar magnitudes</b> y <b>baja data-ink ratio / espacio</b>. «Requieren mucho poder de procesamiento» <b>no</b> es la razón.</li>
+    <li>El eje logarítmico no es «mentir» si está rotulado: es la forma correcta de ver crecimiento exponencial (examen práctico P1, Moore).</li>
+    <li>En el final las gráficas sin título, ejes en notación científica (1.5e+07) o leyendas con nombres de columna crudos («PenInetRural») pierden puntos de diseño: renombra con <code>labs()</code> y <code>scale_*</code>.</li>
+  </ul>
+  <details class="model"><summary>Respuesta modelo de examen</summary><p>Se desaconsejan las gráficas 3D porque (1) unos elementos ocultan a otros, (2) la perspectiva distorsiona las longitudes y es mucho más difícil estimar magnitudes que en 2D —percibimos la profundidad con muy poca precisión— y (3) ocupan espacio con tinta que no es dato (baja data-ink ratio). El poder de cómputo no es el problema. Casi siempre es mejor presentar los grupos en 2D (barras agrupadas o facetas).</p></details>
+  <div class="exam">Preguntas: <span class="qref">P1#6</span> <span class="qref">P1-práctico 6–7</span> <span class="qref">Pres.2 completa</span></div>
+  <details class="check"><summary>Ponte a prueba</summary><ol><li>Recita el mantra de Shneiderman y da un ejemplo en un cuadro de mando.</li><li>¿Cuándo sí conviene no empezar el eje en cero?</li><li>¿Qué es la data-ink ratio y cómo la mejoras en ggplot?</li></ol></details>
+</article>
+
+<article class="concept" id="c-fund-mentir" data-level="2" data-minutes="15">
+  <header>
+    <h3>Cómo mienten las gráficas: contexto, causalidad y Simpson</h3>
+    <span class="badge lvl2">Nivel 2 · Imp 5</span>
+    <span class="badge time">15 min</span>
+    <label class="done"><input type="checkbox" data-track="c-fund-mentir"> Dominado</label>
+  </header>
+  <p class="tldr"><strong>En una frase:</strong> una gráfica miente cuando la escala, la falta de contexto o la agregación hacen ver algo que los datos no dicen: eje truncado, áreas para longitudes, conteos absolutos sin tasas, correlación tomada como causa o una tendencia agregada que se invierte por grupos.</p>
+  <ol class="steps">
+    <li><b>Escala inapropiada</b>: barras que no empiezan en cero, escalas distintas en dos paneles, ejes dobles a conveniencia.</li>
+    <li><b>Áreas para magnitudes</b>: duplicar el lado de un ícono cuadruplica su área (Stevens).</li>
+    <li><b>Sin contexto</b>: «hubo más muertes entre vacunados» no dice nada sin la población: en el ejemplo (ficticio) de la lámina, de 1,000,000 de personas 990,000 están vacunadas; la probabilidad de fallecer es ≈0.01 % (1 de cada 10,000) si estás vacunado y ≈0.4 % (1 de cada 250) si no. Usa <b>tasas</b> y proporciones (por eso en la coropleta del final se calcula Internet/Celular y no el conteo bruto).</li>
+    <li><b>Correlación ≠ causalidad</b>: «más cigarros, más esperanza de vida» entre países se explica por el ingreso (variable de confusión).</li>
+    <li><b>Paradoja de amalgamación (Simpson)</b>: lo que ocurre a un nivel de agregación no necesariamente ocurre a un nivel más bajo; al desagregar por ingreso la relación se invierte.</li>
+  </ol>
+  <ul class="traps">
+    <li>Las gráficas mienten porque vemos lo que queremos ver, muestran muy poca o demasiada información, están mal diseñadas o muestran información errónea (Cairo, Wilke).</li>
+    <li>Coropletas con conteos absolutos: los estados más poblados siempre «ganan». Normaliza.</li>
+  </ul>
+  <details class="model"><summary>Respuesta modelo de examen</summary><p>Una gráfica puede engañar sin datos falsos: si el eje de barras no empieza en cero exagera diferencias; si se comparan conteos absolutos entre grupos de distinto tamaño se ignora la tasa; si se muestra una correlación agregada se sugiere causalidad que puede deberse a una tercera variable o invertirse al desagregar (paradoja de Simpson). La solución es dar contexto: escala desde cero, tasas por población y desagregación por las variables relevantes.</p></details>
+  <div class="exam">Preguntas: <span class="qref">Pres.2 lám. 24–46</span></div>
+  <details class="check"><summary>Ponte a prueba</summary><ol><li>Explica la paradoja de Simpson con el ejemplo de cigarros e ingreso.</li><li>¿Por qué en una coropleta se debe normalizar?</li></ol></details>
+</article>
+
+</div></div>
+</section>

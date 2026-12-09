@@ -1,0 +1,272 @@
+<section class="panel" id="p-ggp" role="tabpanel" aria-labelledby="tab-ggp" data-block="ggp">
+  <div class="layout"><nav class="toc" aria-label="Conceptos de ggplot2"></nav><div class="content"><div class="toc-mobile"></div>
+<h2 class="block-title">ggplot2, dplyr y gráficas básicas</h2>
+<p class="block-intro">Fuente: presentaciones 3 «ggplot2» y 4 «Tipos de gráficas básicas», prácticas 1–3, el práctico del Primer Parcial y las preguntas 1–4 del <b>examen final</b> (líneas, área, barras y pirámide con datos ENDUTIH). Es el bloque que más puntos vale en el final: 4 de 7 preguntas son «lee el CSV, transforma con dplyr/tidyr y grafica con ggplot». Practica cada tarjeta en el <a href="#lab">Laboratorio</a>.</p>
+
+<article class="concept" id="c-ggp-gramatica" data-level="1" data-minutes="30">
+  <header>
+    <h3>La gramática de gráficas: aes, geom, stat, position, scale, coord, facet, theme</h3>
+    <span class="badge lvl1">Nivel 1 · Imp 10</span>
+    <span class="badge time">30 min</span>
+    <label class="done"><input type="checkbox" data-track="c-ggp-gramatica"> Dominado</label>
+  </header>
+  <p class="tldr"><strong>En una frase:</strong> en ggplot2 una gráfica = <b>datos</b> + <b>mapeo estético</b> (<code>aes</code>: qué columna va a qué canal) + una o más <b>capas</b> (geom + stat + position), y encima <b>escalas</b>, <b>coordenadas</b>, <b>facetas</b> y <b>tema</b>, que se suman con <code>+</code>.</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 640 230" role="img" aria-label="Pila de componentes de ggplot2: datos y aes, capas geom stat position, escalas, coordenadas, facetas y tema">
+      <g font-size="13">
+        <rect x="20" y="10" width="600" height="30" rx="8" fill="var(--box)" stroke="var(--border)"/><text x="32" y="30" fill="var(--ink)"><tspan font-weight="600">theme()</tspan> · fuentes, fondo, rejilla, posición de leyenda (theme_minimal, theme_bw, theme_void)</text>
+        <rect x="20" y="46" width="600" height="30" rx="8" fill="var(--box)" stroke="var(--border)"/><text x="32" y="66" fill="var(--ink)"><tspan font-weight="600">facet_wrap(~var) / facet_grid(filas~cols)</tspan> · subconjuntos en una malla</text>
+        <rect x="20" y="82" width="600" height="30" rx="8" fill="var(--box)" stroke="var(--border)"/><text x="32" y="102" fill="var(--ink)"><tspan font-weight="600">coord_cartesian / coord_flip / coord_polar / coord_sf</tspan> · cómo se proyecta</text>
+        <rect x="20" y="118" width="600" height="30" rx="8" fill="var(--box)" stroke="var(--border)"/><text x="32" y="138" fill="var(--ink)"><tspan font-weight="600">scale_*()</tspan> · dato → valor visual (+ ejes y leyendas): scale_fill_brewer, scale_y_log10</text>
+        <rect x="20" y="154" width="600" height="30" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/><text x="32" y="174" fill="var(--ink)"><tspan font-weight="600">Capa = geom + stat + position</tspan> · geom_bar(stat="count", position="stack")</text>
+        <rect x="20" y="190" width="600" height="30" rx="8" fill="var(--surface)" stroke="var(--border)"/><text x="32" y="210" fill="var(--ink)"><tspan font-weight="600">ggplot(data, aes(x, y, color, fill, size))</tspan> · datos + mapeo estético</text>
+      </g>
+    </svg>
+    <figcaption>Lámina 3 de «ggplot2». ggplot elige automáticamente rangos, marcas y etiquetas; tú solo cambias lo que necesites.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li><code>ggplot(df, aes(x = Año, y = Millones, color = Tecnología))</code> → declara datos y mapeo. Nada se dibuja aún.</li>
+    <li><code>+ geom_line(size = 1.2) + geom_point(size = 2)</code> → dos capas que heredan el mapeo. Lo que va <b>dentro</b> de <code>aes()</code> se mapea a una columna (y crea leyenda); lo que va <b>fuera</b> es una constante: <code>geom_point(color = "blue")</code>.</li>
+    <li>Cada geom tiene un <b>stat</b> por defecto: <code>geom_bar</code> → <code>stat_count</code> (cuenta filas); <code>geom_histogram</code> → <code>stat_bin</code>; <code>geom_boxplot</code> → <code>stat_boxplot</code>; <code>geom_point</code> → <code>identity</code>.</li>
+    <li>Y una <b>position</b>: <code>"stack"</code> (barras apiladas, defecto), <code>"dodge"</code> (lado a lado), <code>"fill"</code> (apiladas al 100 %), <code>position_jitter(width = .3)</code> (dispersa puntos encimados).</li>
+    <li><code>+ labs(title, subtitle, x, y, color, fill, caption)</code> → títulos; el nombre de la leyenda se cambia con el nombre de la estética (<code>color = "Tecnología"</code>).</li>
+    <li>Lo que no va en un geom es una escala, coordenada, faceta o tema.</li>
+  </ol>
+  <details class="why"><summary>¿Por qué una gramática?</summary><p>Las gráficas se construyen combinando elementos independientes, como palabras en una oración: cambias <code>geom_point</code> por <code>geom_boxplot</code> sin tocar lo demás. Esto implementa «funcionalidad antes que forma»: primero datos y mapeo, luego la estética capa por capa. La forma «demasiado detallada» con <code>layer(data, mapping, stat, geom, position)</code> de la presentación muestra que cada <code>geom_*</code> es un atajo de una capa completa.</p></details>
+  <div class="tradeoff"><strong>Costo / contraste:</strong> ggplot2 necesita datos <b>ordenados (tidy) y en formato largo</b>: una fila por observación y una columna por variable. Si tienes las series en columnas separadas (Computadora, Celular, InetTot) primero hay que hacer <code>pivot_longer</code> (siguiente tarjeta).</div>
+  <ul class="traps">
+    <li><code>aes(color = "blue")</code> dentro de aes crea una categoría llamada «blue» con leyenda (y color rojizo por defecto): la constante va fuera.</li>
+    <li>Para barras usa <code>fill</code>; <code>color</code> solo pinta el borde.</li>
+    <li>En ggplot2 ≥ 3.4 el grosor de línea es <code>linewidth</code>; <code>size</code> en <code>geom_line</code> aún funciona pero avisa (el examen usó <code>size = 1.2</code>).</li>
+    <li>El <code>+</code> va al final de la línea, nunca al inicio de la siguiente.</li>
+    <li><code>..count..</code> y <code>..density..</code> son la sintaxis vieja; la nueva es <code>after_stat(count)</code>.</li>
+  </ul>
+  <details class="model"><summary>Respuesta modelo de examen</summary><p>ggplot2 implementa la gramática de gráficas: una gráfica se forma con datos, un mapeo estético (aes) que asigna columnas a canales visuales (x, y, color, fill, size, shape), y una o más capas, cada una con un geom (el marcador: puntos, líneas, barras), una transformación estadística (stat: identity, count, bin, boxplot) y un ajuste de posición (stack, dodge, fill, jitter). Además, las escalas traducen datos a valores visuales y generan ejes y leyendas; el sistema de coordenadas define la proyección (cartesiano, flip, polar, sf); las facetas dividen en subgráficas por una variable, y el tema controla los detalles no relacionados con los datos.</p></details>
+  <div class="exam">Preguntas: <span class="qref">F#P1–P4</span> <span class="qref">Pres.3 completa</span> <span class="qref">P1-práctico</span></div>
+  <details class="check"><summary>Ponte a prueba</summary><ol><li>¿Qué stat usa geom_bar por defecto y cómo lo cambias para usar una columna y?</li><li>¿Qué diferencia hay entre <code>aes(color = cut)</code> y <code>color = "red"</code>?</li><li>Escribe una malla de barras con filas = clarity y columnas = cut.</li></ol></details>
+</article>
+
+<article class="concept" id="c-ggp-dplyr" data-level="1" data-minutes="40">
+  <header>
+    <h3>Preparar los datos: dplyr y pivot_longer</h3>
+    <span class="badge lvl1">Nivel 1 · Imp 10</span>
+    <span class="badge time">40 min</span>
+    <label class="done"><input type="checkbox" data-track="c-ggp-dplyr"> Dominado</label>
+  </header>
+  <p class="tldr"><strong>En una frase:</strong> antes de graficar se transforma la tabla con verbos de dplyr unidos por <code>%&gt;%</code> (<code>filter</code>, <code>select</code>, <code>mutate</code>, <code>group_by</code> + <code>summarise</code>, <code>arrange</code>) y con <code>pivot_longer</code> se pasan varias columnas-serie a dos columnas «nombre» y «valor» para que ggplot las coloree.</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 640 230" role="img" aria-label="pivot_longer: tabla ancha con columnas Año, Computadora, Celular pasa a tabla larga con columnas Año, Tecnología y Millones">
+      <defs><marker id="arr-piv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
+      <g font-size="12" fill="var(--ink)">
+        <text x="20" y="20" font-weight="600">Ancho (como viene el CSV)</text>
+        <g transform="translate(20,30)"><rect width="230" height="96" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="8" y="18" font-weight="600">Año</text><text x="70" y="18" font-weight="600">Computadora</text><text x="160" y="18" font-weight="600">Celular</text>
+          <text x="8" y="44">2015</text><text x="70" y="44">51.3</text><text x="160" y="44">77.7</text>
+          <text x="8" y="68">2016</text><text x="70" y="68">47.0</text><text x="160" y="68">81.0</text>
+          <text x="8" y="90" fill="var(--muted)">…</text></g>
+        <line x1="265" y1="80" x2="345" y2="80" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr-piv)"/>
+        <text x="305" y="70" text-anchor="middle" fill="var(--accent)">pivot_longer</text>
+        <text x="360" y="20" font-weight="600">Largo (lo que pide ggplot)</text>
+        <g transform="translate(360,30)"><rect width="260" height="190" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="8" y="18" font-weight="600">Año</text><text x="60" y="18" font-weight="600">Tecnología</text><text x="180" y="18" font-weight="600">Millones</text>
+          <text x="8" y="44">2015</text><text x="60" y="44">Computadora</text><text x="180" y="44">51.3</text>
+          <text x="8" y="68">2015</text><text x="60" y="68">Celular</text><text x="180" y="68">77.7</text>
+          <text x="8" y="92">2016</text><text x="60" y="92">Computadora</text><text x="180" y="92">47.0</text>
+          <text x="8" y="116">2016</text><text x="60" y="116">Celular</text><text x="180" y="116">81.0</text>
+          <text x="8" y="140" fill="var(--muted)">…</text>
+          <text x="8" y="170" fill="var(--muted)">names_to = "Tecnología"</text><text x="8" y="184" fill="var(--muted)">values_to = "Millones"</text></g>
+        <text x="20" y="160" fill="var(--muted)">Ahora: aes(x = Año, y = Millones,</text><text x="20" y="178" fill="var(--muted)">color = Tecnología) → una línea por serie</text>
+      </g>
+    </svg>
+    <figcaption>Es exactamente la Pregunta 1 del examen final.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li><code>df &lt;- read.csv("Endutih2024v2.csv", fileEncoding = "latin1")</code> → lee; revisa con <code>str(df)</code>, <code>head(df)</code>, <code>summary(df)</code>, <code>names(df)</code>.</li>
+    <li><code>filter(Año &gt;= 2017)</code> filas · <code>select(Año, InetMujeres)</code> columnas · <code>mutate(InetHombres = InetTot - InetMujeres)</code> columna nueva · <code>arrange(desc(x))</code> ordena.</li>
+    <li><code>mutate(across(c(Computadora, Celular, InetTot), ~ . / 1e6))</code> → aplica la misma operación a varias columnas (pasar a millones).</li>
+    <li><code>group_by(Modelo) %&gt;% summarise(tasaPerdida = mean(Tasa.de.perdida), n = n())</code> → una fila por grupo (para graficar promedios con <code>stat = "identity"</code>).</li>
+    <li><code>pivot_longer(cols = c(A, B, C), names_to = "serie", values_to = "valor")</code> → de ancho a largo. <code>cols = everything()</code> toma todas (pregunta 3: rangos de edad). Lo inverso: <code>pivot_wider</code>.</li>
+    <li><code>bind_rows(mujeres, hombres)</code> apila dos tablas con las mismas columnas; <code>left_join(mapa, datos, by = c("ENTIDAD" = "ENTIDAD"))</code> une por llave.</li>
+  </ol>
+  <details class="why"><summary>¿Por qué formato largo?</summary><p>ggplot mapea <i>columnas</i> a canales. Si las tres tecnologías son tres columnas, no hay una columna que mapear a <code>color</code>; tendrías que escribir tres <code>geom_line</code> a mano sin leyenda automática. En formato largo, la columna «Tecnología» es una variable categórica más y el color, la leyenda y las facetas salen solos. Lo mismo para mapas de calor (<code>geom_tile</code>): <code>melt()</code> de reshape2 o <code>pivot_longer</code>.</p></details>
+  <div class="tradeoff"><strong>Costo / contraste:</strong> <code>summarise()</code> sin funciones (como en la pregunta 2 del examen: <code>group_by(Año, PenInetUrbano, PenInetRural) %&gt;% summarise()</code>) solo deja las combinaciones únicas: funciona, pero es un rodeo; bastaba <code>select(Año, PenInetUrbano, PenInetRural)</code>.</div>
+  <ul class="traps">
+    <li><code>read.csv</code> cambia espacios y acentos en nombres de columna: «Tasa de bajada» → <code>Tasa.de.bajada</code>, «Social Media» → <code>Social.Media</code>, un nombre que empieza con número → <code>X2024</code>. Siempre revisa <code>names(df)</code> (o usa <code>check.names = FALSE</code> y comillas invertidas).</li>
+    <li>Valores con espacios al inicio (« LTE») no coinciden con <code>"LTE"</code>: usa <code>trimws()</code> (práctico P1, pregunta 4). Ojo: <code>strip.white = TRUE</code> solo funciona si el campo no viene entre comillas.</li>
+    <li>Un año leído como texto o factor rompe la línea: <code>mutate(Año = as.integer(Año))</code>. Para barras por año, al revés: <code>as.factor(Año)</code>.</li>
+    <li><code>summarise_at(vars(x), list(m = mean))</code> es la forma vieja; hoy: <code>summarise(m = mean(x))</code>.</li>
+    <li>Si una columna no existe, <code>data.frame(Zona = c(...), Penetracion = c(NULL, NULL))</code> falla con «arguments imply differing number of rows»: es el error rojo de la pregunta 6 del final (InternetUrbano no existía; la columna era PenInetUrbano).</li>
+  </ul>
+  <details class="model"><summary>Código modelo (Pregunta 1 del final)</summary><pre class="code">library(dplyr); library(tidyr); library(ggplot2)
+df &lt;- read.csv("Endutih2024v2.csv", fileEncoding = "latin1")
+df_long &lt;- df %&gt;%
+  mutate(Año = as.integer(Año),
+         across(c(Computadora, Celular, InetTot), ~ . / 1e6)) %&gt;%
+  pivot_longer(c(Computadora, Celular, InetTot),
+               names_to = "Tecnología", values_to = "Millones")
+ggplot(df_long, aes(Año, Millones, color = Tecnología)) +
+  geom_line(linewidth = 1.2) + geom_point(size = 2) +
+  labs(title = "Usuarios de computadora, celular e internet, 2015-2024",
+       subtitle = "Millones de personas", x = "Año", y = "Millones de personas") +
+  theme_minimal()</pre></details>
+  <div class="exam">Preguntas: <span class="qref">F#P1</span> <span class="qref">F#P2</span> <span class="qref">F#P3</span> <span class="qref">F#P4</span> <span class="qref">F#P6</span> <span class="qref">P1-práctico 1, 3, 4</span></div>
+  <details class="check"><summary>Ponte a prueba</summary><ol><li>Escribe de memoria el pipeline que calcula la tasa de pérdida promedio por modelo.</li><li>¿Qué hace <code>pivot_longer(cols = everything())</code> sobre una tabla de una sola fila con 7 rangos de edad?</li><li>¿Por qué falló el panel urbano/rural del Shiny del final?</li></ol></details>
+</article>
+
+<article class="concept" id="c-ggp-lineas" data-level="1" data-minutes="30">
+  <header>
+    <h3>Dispersión, burbujas y líneas (con escala log y regresión)</h3>
+    <span class="badge lvl1">Nivel 1 · Imp 9</span>
+    <span class="badge time">30 min</span>
+    <label class="done"><input type="checkbox" data-track="c-ggp-lineas"> Dominado</label>
+  </header>
+  <p class="tldr"><strong>En una frase:</strong> dos cuantitativas sin llave → <b>dispersión</b> (<code>geom_point</code>, + <code>geom_smooth(method = "lm")</code> si importa la correlación); un tercer atributo en el área → <b>burbujas</b>; una variable ordenada (tiempo) en x → <b>líneas</b> (<code>geom_line</code>), que sugieren tendencia y por eso nunca se usan con categorías.</p>
+  <ol class="steps">
+    <li><b>Dispersión</b>: marcador punto; canales posición x e y. Sirve para tendencias, agrupamientos, correlación, atípicos. <code>ggplot(mtcars, aes(wt, mpg)) + geom_point() + geom_smooth(method = "lm", se = FALSE, color = "red")</code>.</li>
+    <li><b>Burbujas</b>: <code>aes(wt, mpg, size = disp)</code> + <code>geom_point(alpha = .5)</code> + <code>scale_size(range = c(1, 10))</code>. Gapminder es el ejemplo clásico.</li>
+    <li><b>Líneas</b>: valores sobre un intervalo continuo o periodo. Si el atributo es categórico usa barras o puntos; «una línea sugiere fuertemente una tendencia que no existe en atributos categóricos».</li>
+    <li><b>Escala logarítmica</b> para crecimiento exponencial (Moore): <code>scale_y_log10(labels = scales::trans_format("log10", scales::math_format(10^.x)))</code> muestra las etiquetas como 10<sup>5</sup>. Con log10 una exponencial se vuelve recta, y entonces <code>geom_smooth(method = "lm")</code> ajusta la recta en la escala log.</li>
+    <li>Fondo distinto al gris por defecto: <code>theme_bw()</code>, <code>theme_minimal()</code>, <code>theme_classic()</code>.</li>
+  </ol>
+  <details class="why"><summary>¿Por qué la escala log en Moore?</summary><p>El número de transistores se duplica cada 18–24 meses: va de 2,300 (1971) a miles de millones (2011). En escala lineal casi todos los puntos quedan pegados al cero y solo se ven los últimos. En escala log los mismos pasos multiplicativos ocupan la misma distancia, la exponencial se ve como recta y su pendiente es la tasa de crecimiento. No es mentir: es la escala adecuada, siempre que el eje esté rotulado (potencias de 10).</p></details>
+  <div class="tradeoff"><strong>Costo / contraste:</strong> <code>geom_smooth()</code> sin <code>method</code> usa loess (curva suave), no regresión lineal: el práctico pedía «curva de regresión lineal de color rojo» → <code>method = "lm"</code>. <code>se = FALSE</code> quita la banda de confianza.</div>
+  <ul class="traps">
+    <li><code>geom_line()</code> une los puntos en el orden de x; si x es factor y no hay <code>group = 1</code>, no dibuja línea («each group consists of only one observation»).</li>
+    <li>Una línea entre países (eje x categórico) es error de diseño (P1#8: la opción de líneas para PISA es incorrecta).</li>
+    <li>Con muchas observaciones encimadas: <code>alpha</code>, <code>position_jitter</code> o un resumen (boxplot).</li>
+  </ul>
+  <details class="model"><summary>Código modelo (Moore, práctico P1 6–8)</summary><pre class="code">moore &lt;- read.csv("EvolXtoresMoore.csv")     # columnas: year, Xtors
+ggplot(moore, aes(year, Xtors)) +
+  geom_line(color = "steelblue") +
+  geom_point(color = "blue") +
+  scale_y_log10(labels = scales::trans_format("log10", scales::math_format(10^.x))) +
+  geom_smooth(method = "lm", se = FALSE, color = "red") +
+  labs(title = "Ley de Moore: transistores por chip, 1971-2011",
+       x = "Año", y = "Número de transistores (escala log)") +
+  theme_bw()</pre></details>
+  <div class="exam">Preguntas: <span class="qref">F#P1</span> <span class="qref">P1-práctico 6–8</span> <span class="qref">P1#8</span> <span class="qref">F#P7 (dispersión TV vs ventas)</span></div>
+  <details class="check"><summary>Ponte a prueba</summary><ol><li>¿Qué cambia entre <code>geom_smooth()</code> y <code>geom_smooth(method = "lm")</code>?</li><li>¿Cómo se ve una exponencial en escala log10 y por qué?</li><li>¿Cuándo una gráfica de líneas es un error?</li></ol></details>
+</article>
+
+<article class="concept" id="c-ggp-barras" data-level="1" data-minutes="40">
+  <header>
+    <h3>Barras: count vs identity, orden, coord_flip y stack/dodge/fill</h3>
+    <span class="badge lvl1">Nivel 1 · Imp 10</span>
+    <span class="badge time">40 min</span>
+    <label class="done"><input type="checkbox" data-track="c-ggp-barras"> Dominado</label>
+  </header>
+  <p class="tldr"><strong>En una frase:</strong> <code>geom_bar()</code> con solo x <b>cuenta filas</b>; si ya tienes el valor en una columna y usa <code>geom_bar(stat = "identity")</code> o <code>geom_col()</code>; ordena con <code>reorder()</code> / <code>fct_infreq()</code>, voltea con <code>coord_flip()</code> y elige <code>position</code> stack, dodge o fill según quieras total, comparación o proporción.</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 640 200" role="img" aria-label="Tres variantes de barras: stack apiladas, dodge lado a lado, fill apiladas al cien por ciento">
+      <g font-size="12" fill="var(--ink)">
+        <g transform="translate(20,10)"><text x="80" y="14" text-anchor="middle" font-weight="600">position = "stack"</text>
+          <rect x="30" y="80" width="40" height="80" fill="var(--d-win)"/><rect x="30" y="50" width="40" height="30" fill="var(--d-linux)"/>
+          <rect x="95" y="100" width="40" height="60" fill="var(--d-win)"/><rect x="95" y="40" width="40" height="60" fill="var(--d-linux)"/>
+          <line x1="20" y1="160" x2="150" y2="160" stroke="var(--line)"/><text x="80" y="180" text-anchor="middle" fill="var(--muted)">totales + partes</text></g>
+        <g transform="translate(230,10)"><text x="80" y="14" text-anchor="middle" font-weight="600">position = "dodge"</text>
+          <rect x="25" y="80" width="25" height="80" fill="var(--d-win)"/><rect x="50" y="130" width="25" height="30" fill="var(--d-linux)"/>
+          <rect x="95" y="100" width="25" height="60" fill="var(--d-win)"/><rect x="120" y="100" width="25" height="60" fill="var(--d-linux)"/>
+          <line x1="20" y1="160" x2="150" y2="160" stroke="var(--line)"/><text x="80" y="180" text-anchor="middle" fill="var(--muted)">comparar subgrupos</text></g>
+        <g transform="translate(440,10)"><text x="80" y="14" text-anchor="middle" font-weight="600">position = "fill"</text>
+          <rect x="30" y="60" width="40" height="73" fill="var(--d-win)"/><rect x="30" y="30" width="40" height="30" fill="var(--d-linux)" transform="translate(0,0)"/><rect x="30" y="133" width="40" height="27" fill="var(--d-win)" opacity="0"/>
+          <rect x="95" y="95" width="40" height="65" fill="var(--d-win)"/><rect x="95" y="30" width="40" height="65" fill="var(--d-linux)"/>
+          <rect x="30" y="133" width="40" height="27" fill="var(--d-win)"/>
+          <line x1="20" y1="160" x2="150" y2="160" stroke="var(--line)"/><text x="80" y="180" text-anchor="middle" fill="var(--muted)">partes de un todo (100 %)</text></g>
+      </g>
+    </svg>
+    <figcaption>Mismo <code>ggplot(df, aes(x = cyl, fill = factor(am)))</code>; solo cambia position.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>Una llave categórica + un valor → barras. Pocos ítems: columnas verticales; muchos o etiquetas largas: <b>barras horizontales</b> (<code>coord_flip()</code> o poner la categoría en y).</li>
+    <li><b>Separadas, alineadas y ordenadas</b>: sin orden cuesta decir quién va en 4.º lugar. Por frecuencia: <code>aes(x = fct_infreq(class))</code>; por un valor: <code>aes(x = reorder(Tipo.de.Red, Tasa.de.bajada), y = Tasa.de.bajada)</code> (con <code>-valor</code> para descendente).</li>
+    <li>Valor ya calculado (promedios, totales, penetración): <code>geom_col()</code> = <code>geom_bar(stat = "identity")</code>. Si tienes datos crudos y quieres el promedio: <code>stat_summary(fun = mean, geom = "bar")</code> o primero <code>group_by + summarise</code>.</li>
+    <li><b>Barras agrupadas</b> (dos llaves): <code>position = "dodge"</code>. Es la respuesta para PISA matemáticas y lectura en 10 países (P1#8).</li>
+    <li><b>Apiladas al 100 %</b> (partes de un todo): <code>position = "fill"</code> + etiquetas <code>geom_text(aes(label = ...), position = position_fill(vjust = .5))</code>.</li>
+    <li>Colores manuales: <code>scale_fill_manual(values = c("Hombres" = "lightblue", "Mujeres" = "lightgreen"))</code>; color único: <code>geom_col(fill = "lightblue")</code> (fuera de aes).</li>
+  </ol>
+  <details class="why"><summary>¿Por qué stat="identity"?</summary><p>Por omisión <code>geom_bar()</code> calcula cuántas veces aparece cada valor (una distribución de frecuencias). Si le pasas además <code>y</code>, ggplot no sabe si contar o usar y: necesitas decirle «usa el valor tal cual» (identity). Con <code>geom_bar(aes(x = scouts))</code> todas las barras miden 1 porque cada scout aparece una vez; con <code>geom_bar(aes(scouts, ventas), stat = "identity")</code> miden sus ventas.</p></details>
+  <div class="tradeoff"><strong>Costo / contraste:</strong> en barras apiladas solo el primer segmento está alineado a la base, así que solo se comparan bien los totales y el primer segmento (diferencias relativas). Si importa comparar todos los subgrupos: dodge o facetas.</div>
+  <ul class="traps">
+    <li><code>geom_bar(aes(x, y))</code> sin <code>stat = "identity"</code> da error («stat_count() must only have an x or y aesthetic»).</li>
+    <li>En la pregunta 3 del final las barras quedaron en orden alfabético (De12a17 … De6a11, con De6a11 al final): hay que fijar el orden con <code>factor(Rango, levels = c("De6a11", "De12a17", …))</code> porque es una variable <b>ordinal</b>.</li>
+    <li>Ejes en notación científica (1.5e+07): <code>scale_y_continuous(labels = scales::comma)</code> o divide entre 1e6.</li>
+    <li>Barras: el eje siempre empieza en cero; no uses <code>coord_cartesian(ylim = c(50, …))</code> para «hacer zoom».</li>
+  </ul>
+  <details class="model"><summary>Código modelo (práctico P1, pregunta 2)</summary><pre class="code">qos &lt;- read.csv("RegistrosQoS2.csv")
+qos %&gt;% mutate(Tipo.de.Red = trimws(Tipo.de.Red)) %&gt;%
+  group_by(Tipo.de.Red) %&gt;%
+  summarise(bajada = mean(Tasa.de.bajada)) %&gt;%
+  ggplot(aes(x = reorder(Tipo.de.Red, bajada), y = bajada)) +
+  geom_col(fill = "steelblue") +
+  coord_flip() +
+  labs(title = "Tasa de bajada promedio por tecnología",
+       x = "Tipo de red", y = "Tasa de bajada promedio (Mbps)") +
+  theme_minimal()</pre></details>
+  <div class="exam">Preguntas: <span class="qref">F#P3</span> <span class="qref">F#P4</span> <span class="qref">P1#8</span> <span class="qref">P1#9</span> <span class="qref">P1-práctico 2–3</span></div>
+  <details class="check"><summary>Ponte a prueba</summary><ol><li>¿Qué stat y qué position usa <code>geom_bar()</code> por defecto?</li><li>Ordena barras de mayor a menor con <code>reorder</code>.</li><li>¿Cuándo dodge y cuándo fill?</li></ol></details>
+</article>
+
+<article class="concept" id="c-ggp-area" data-level="2" data-minutes="25">
+  <header>
+    <h3>Áreas, streamgraph, pendientes y mapas de calor</h3>
+    <span class="badge lvl2">Nivel 2 · Imp 6</span>
+    <span class="badge time">25 min</span>
+    <label class="done"><input type="checkbox" data-track="c-ggp-area"> Dominado</label>
+  </header>
+  <p class="tldr"><strong>En una frase:</strong> las <b>áreas apiladas</b> (<code>geom_area</code>) muestran cómo evolucionan varias partes y su total; el <b>streamgraph</b> las centra en una base móvil para ver patrones; las <b>pendientes</b> comparan dos instantes; el <b>mapa de calor</b> (<code>geom_tile</code>) codifica con color un valor en la intersección de dos llaves.</p>
+  <ol class="steps">
+    <li><b>Áreas apiladas</b>: una llave ordenada (año), una categórica (zona) y un valor. <code>geom_area(alpha = .5)</code> apila por defecto. Pregunta 2 del final: penetración urbana vs rural desde 2017.</li>
+    <li><b>Streamgraph (ThemeRiver)</b>: <code>ggstream::geom_stream()</code>. Formas orgánicas, buenas para muchas categorías y estacionalidad; malas para leer valores de categorías pequeñas.</li>
+    <li><b>Pendientes (slope chart)</b>: dos cuantitativas (t1, t2) + un ítem; dato derivado: el cambio. No hay geom nativo: <code>CGPfunctions::newggslopegraph()</code> o <code>geom_segment</code>.</li>
+    <li><b>Mapa de calor</b>: dos llaves (filas y columnas) + valor en color. Requiere formato largo; si las variables tienen escalas distintas, reescala (0–1) por variable. <code>geom_tile(aes(fill = valor), color = "white") + scale_fill_gradient(low = "white", high = "steelblue")</code>.</li>
+    <li><b>Matriz de correlación</b>: <code>cor(mtcars)</code> → <code>melt</code> → <code>geom_tile</code>, idealmente con paleta divergente (−1 a 1) y reordenada con <code>hclust</code> para juntar variables correlacionadas.</li>
+  </ol>
+  <details class="why"><summary>Guía rápida por llaves y valores (Munzner)</summary><p>0 llaves y 2 valores → dispersión. 1 llave y 1 valor → barras. 2 llaves y 1 valor → mapa de calor. n llaves y n valores → matriz de dispersión (SPLOM). La disposición espacial es la decisión de mayor peso porque domina el mapa mental del dataset.</p></details>
+  <ul class="traps">
+    <li>Áreas apiladas: igual que las barras apiladas, solo la capa de abajo está alineada; si dos penetraciones (%) se apilan, el eje y (hasta 150) ya no significa nada: considera <code>position = "identity"</code> con transparencia, o líneas.</li>
+    <li>Mapa de calor: pierde precisión (color) pero da vista general de mucha información.</li>
+  </ul>
+  <details class="model"><summary>Código modelo (Pregunta 2 del final, corregida)</summary><pre class="code">df %&gt;% filter(Año &gt;= 2017) %&gt;%
+  select(Año, Urbana = PenInetUrbano, Rural = PenInetRural) %&gt;%
+  pivot_longer(-Año, names_to = "Zona", values_to = "Penetracion") %&gt;%
+  ggplot(aes(Año, Penetracion, fill = Zona)) +
+  geom_area(position = "identity", alpha = 0.5) +
+  labs(title = "Penetración de internet en zonas urbanas y rurales",
+       x = "Año", y = "Penetración (%)", fill = "Zona")</pre></details>
+  <div class="exam">Preguntas: <span class="qref">F#P2</span> <span class="qref">Pres.4 lám. 24–38</span></div>
+  <details class="check"><summary>Ponte a prueba</summary><ol><li>¿Qué problema tiene apilar dos porcentajes?</li><li>¿Qué formato de datos necesita geom_tile?</li></ol></details>
+</article>
+
+<article class="concept" id="c-ggp-elegir" data-level="1" data-minutes="20">
+  <header>
+    <h3>¿Qué gráfica para qué historia?</h3>
+    <span class="badge lvl1">Nivel 1 · Imp 9</span>
+    <span class="badge time">20 min</span>
+    <label class="done"><input type="checkbox" data-track="c-ggp-elegir"> Dominado</label>
+  </header>
+  <p class="tldr"><strong>En una frase:</strong> primero decide qué quieres mostrar —<b>comparación</b>, <b>distribución</b>, <b>composición</b> o <b>relación</b>— y luego elige: barras/columnas para comparar, líneas para evolución en el tiempo, histograma/caja/violín para distribución, apiladas/pastel/treemap para partes de un todo, dispersión/burbujas para relación.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Historia</th><th>Gráfica recomendada</th><th>En ggplot</th></tr>
+    <tr><td>Evolución de una variable en el tiempo</td><td>Líneas (columnas si son pocos periodos)</td><td><code>geom_line</code></td></tr>
+    <tr><td>Valores de una variable con ~10 categorías</td><td>Barras (horizontales, ordenadas)</td><td><code>geom_col + coord_flip</code></td></tr>
+    <tr><td>Comparar 2 medidas en 10 ítems</td><td>Barras agrupadas</td><td><code>position = "dodge"</code></td></tr>
+    <tr><td>Distribución y atípicos</td><td>Caja y bigotes (o violín)</td><td><code>geom_boxplot</code></td></tr>
+    <tr><td>Forma de una distribución</td><td>Histograma / densidad</td><td><code>geom_histogram</code></td></tr>
+    <tr><td>Relación entre 2 cuantitativas</td><td>Dispersión (+ regresión)</td><td><code>geom_point + geom_smooth</code></td></tr>
+    <tr><td>Relación entre 3 cuantitativas</td><td>Burbujas</td><td><code>aes(size = …)</code></td></tr>
+    <tr><td>Partes de un todo (estático)</td><td>Barras apiladas al 100 % (pastel si son pocas)</td><td><code>position = "fill"</code></td></tr>
+    <tr><td>Partes de un todo en el tiempo</td><td>Áreas o barras apiladas</td><td><code>geom_area</code></td></tr>
+    <tr><td>Jerarquía con tamaños</td><td>Treemap</td><td><code>treemapify</code></td></tr>
+    <tr><td>Hombres vs mujeres por edad/año</td><td>Pirámide (barras divergentes)</td><td>valores negativos + <code>coord_flip</code></td></tr>
+  </table></div>
+  <ul class="traps">
+    <li>P1#9: evolución → <b>líneas (F)</b>; 10 categorías → <b>barras (C)</b>; distribución y atípicos → <b>caja</b> (o violín H; el histograma no muestra atípicos tan claro); relación entre 3 cuantitativas → <b>dispersión con burbujas (G)</b>.</li>
+    <li>P1#8: dos pasteles para PISA no permiten comparar países; dispersión pondría el país en la intersección (difícil de leer); líneas sugieren tendencia entre países.</li>
+  </ul>
+  <details class="model"><summary>Respuesta modelo de examen</summary><p>Para mostrar matemáticas y lectura en 10 países conviene una gráfica de <b>barras agrupadas</b>: cada grupo es un país y dentro dos barras (una por prueba), alineadas a una base común, lo que usa el canal más preciso (posición/longitud) y permite comparar entre países y entre pruebas. Los pasteles no comparan entre gráficas, la línea sugiere una tendencia inexistente entre categorías y la dispersión oculta el nombre del país.</p></details>
+  <div class="exam">Preguntas: <span class="qref">P1#8</span> <span class="qref">P1#9</span> <span class="qref">Pres.5 lám. 37</span></div>
+  <details class="check"><summary>Ponte a prueba</summary><ol><li>¿Qué gráfica para participación de mercado de 4 operadores?</li><li>¿Y para la distribución del RTT por tecnología?</li></ol></details>
+</article>
+
+</div></div>
+</section>
