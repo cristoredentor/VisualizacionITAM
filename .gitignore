@@ -1,0 +1,6 @@
+__pycache__/
+.RData
+.Rhistory
+.Rproj.user/
+*_files/
+*.pdf
