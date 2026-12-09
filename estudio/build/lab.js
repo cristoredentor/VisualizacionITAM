@@ -6,6 +6,13 @@ const {S,save,toast,esc,$,$$,BLOCKS,DOT,SHORT}=A;
 const LABS=JSON.parse($("#labs").textContent);
 const DATA=JSON.parse($("#labdata").textContent);
 const HELPERS=$("#labhelpers").textContent;
+/* nombres de columnas de los archivos del curso (para sugerirlos aunque R no haya arrancado) */
+const COLS=(()=>{const out=new Set();const dec=(b,first)=>{let bin=atob(b);if(first)bin=bin.split(/\r?\n/)[0];const u=Uint8Array.from(bin,c=>c.charCodeAt(0));try{return new TextDecoder("utf-8",{fatal:true}).decode(u);}catch(e){return bin;}};
+  for(const [n,b] of Object.entries(DATA)){try{
+    if(/\.csv$/i.test(n)){const t=dec(b.slice(0,4000),true);
+      t.split(",").forEach(c=>{c=c.trim().replace(/^"|"$/g,"");if(c){out.add(c);const mk=c.replace(/[^\p{L}\p{N}._]/gu,".").replace(/^(?=\d)/,"X");out.add(mk);}});}
+    else if(/json$/i.test(n)){const g=JSON.parse(dec(b));Object.keys(((g.features||[])[0]||{}).properties||{}).forEach(c=>out.add(c));}}catch(e){}}
+  return [...out];})();
 const FREE={id:"__free",block:null,title:"Consola libre",level:0,mode:"r",checks:[],hints:[],rubric:[],
   task:"<p>Escribe cualquier código de R. Los archivos de datos del curso ya están en el directorio de trabajo: <code>Endutih2024v2.csv</code> (latin1), <code>EndutihEntidad2024.csv</code>, <code>RegistrosQoS2.csv</code>, <code>VentasTV.csv</code>, <code>EvolXtoresMoore.csv</code>, <code>NodosLadaFb.csv</code>, <code>AristasLadaFb.csv</code> y <code>MapaMexico.geojson</code>. Los paquetes que cargues con <code>library()</code> se instalan solos.</p>",
   starter:"list.files()\n\nlibrary(ggplot2)\nggplot(mtcars, aes(wt, mpg, color = factor(cyl))) +\n  geom_point(size = 3) +\n  labs(title = \"Peso vs rendimiento\", x = \"Peso (1000 lb)\", y = \"Millas por galón\", color = \"Cilindros\") +\n  theme_minimal()\n",solution:""};
@@ -131,7 +138,7 @@ function renderCard(){
   h+="<div class='lbtns'><button class='btn primary' id='lRun' type='button' title='Ctrl+Enter'>▶ Ejecutar</button>"+(l.checks.length?"<button class='btn' id='lCheck' type='button' title='Ctrl+Shift+Enter'>✓ Comprobar</button>":"")+
     "<span class='sp'></span>"+(!sim&&l.hints.length?"<button class='link' id='lHint' type='button'"+(nh>=l.hints.length?" disabled":"")+">Pista ("+nh+"/"+l.hints.length+")</button>":"")+
     (!sim&&l.solution?"<button class='link' id='lSol' type='button'>Ver solución</button>":"")+"<button class='link' id='lReset' type='button'>Reiniciar</button><button class='link' id='lCopy' type='button'>Copiar</button></div>";
-  h+="<p class='lkeys'>Tab = 2 espacios · Ctrl+Enter ejecutar · Ctrl+Shift+Enter comprobar"+(l.mode==="static"?" · «Ejecutar» revisa la sintaxis":"")+"</p>";
+  h+="<p class='lkeys'><label class='acsw'><input type='checkbox' id='lAc'"+(L.ac!==false?" checked":"")+"> Autocompletar (estilo RStudio)</label> · Tab/Enter acepta la sugerencia · Ctrl+Espacio sugerir · Alt+- <code>&lt;-</code> · Ctrl+Shift+M <code>%&gt;%</code> · Ctrl+Enter ejecutar · Ctrl+Shift+Enter comprobar"+(l.mode==="static"?" · «Ejecutar» revisa la sintaxis":"")+"</p>";
   if(nh&&!sim)h+="<ol class='lhints'>"+l.hints.slice(0,nh).map(x=>"<li>"+x+"</li>").join("")+"</ol>";
   h+="<pre class='lout' id='labOut' hidden aria-live='polite'></pre><div class='lplots' id='labPlots'></div>";
   h+="<ul class='lchecks' id='labChecks'>"+(res?res.map(r=>"<li class='"+(r.ok?"ok":"bad")+"'><span aria-hidden='true'>"+(r.ok?"✓":"✗")+"</span> "+esc(r.msg)+"</li>").join(""):"")+"</ul>";
@@ -140,12 +147,12 @@ function renderCard(){
   $("#labCard").innerHTML=h;
   const ed=$("#labEd");
   ed.oninput=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{L.code[l.id]=ed.value;save();},400);};
+  window.REditor.attach(ed,{r:()=>webR&&!busy?webR:null,cols:COLS,files:Object.keys(DATA),enabled:()=>L.ac!==false});
   ed.onkeydown=e=>{
     if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();e.shiftKey&&l.checks.length?doCheck():doRun();return;}
-    if(e.key==="Tab"&&!e.ctrlKey&&!e.altKey){e.preventDefault();const s=ed.selectionStart,en=ed.selectionEnd,v=ed.value;
-      if(e.shiftKey){const ls=v.lastIndexOf("\n",s-1)+1;if(v.slice(ls,ls+2)==="  "){ed.value=v.slice(0,ls)+v.slice(ls+2);ed.selectionStart=ed.selectionEnd=Math.max(ls,s-2);}}
-      else{ed.value=v.slice(0,s)+"  "+v.slice(en);ed.selectionStart=ed.selectionEnd=s+2;}ed.oninput();}
+    if(e.defaultPrevented)return;
     if(e.key==="Escape")ed.blur();};
+  const acx=$("#lAc");if(acx)acx.onchange=()=>{L.ac=acx.checked;save();toast(L.ac?"Autocompletado activado":"Autocompletado desactivado (los avisos de sintaxis siguen)");};
   const on=(id,fn)=>{const e=$("#"+id);if(e)e.onclick=fn;};
   on("lRun",doRun);on("lCheck",doCheck);
   on("lHint",()=>{L.hint[l.id]=Math.min(l.hints.length,nh+1);save();saveCode();renderCard();});

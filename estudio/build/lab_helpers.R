@@ -34,3 +34,29 @@ setwd <- function(dir) { message("(setwd ignorado: en el laboratorio los archivo
   invisible(TRUE)
 }
 .check <- function(exprs) vapply(exprs, function(e) tryCatch(isTRUE(eval(parse(text = e), envir = globalenv())), error = function(err) FALSE), logical(1), USE.NAMES = FALSE)
+# ---- autocompletado del editor (motor de completado de R, el mismo de la consola) ----
+.sig <- function(f) {
+  fn <- tryCatch(if (grepl("::", f)) eval(parse(text = f)) else match.fun(f), error = function(e) NULL)
+  if (!is.function(fn)) return("")
+  a <- formals(args(fn)); if (is.null(a)) return(paste0(f, "()"))
+  s <- vapply(seq_along(a), function(i) {
+    n <- names(a)[i]
+    if (identical(a[[i]], quote(expr = ))) n else paste0(n, " = ", paste(deparse(a[[i]], width.cutoff = 500L), collapse = " "))
+  }, "")
+  paste0(f, "(", paste(s, collapse = ", "), ")")
+}
+.comp <- function(buf, fun = "") {
+  cc <- tryCatch({
+    utils:::.assignLinebuffer(buf); utils:::.assignEnd(nchar(buf))
+    utils:::.guessTokenFromLine(); utils:::.completeToken()
+    head(utils:::.retrieveCompletions(), 80)
+  }, error = function(e) character())
+  kind <- vapply(cc, function(x) {
+    if (endsWith(x, "=")) "arg" else if (grepl("[$@]", x)) "col" else if (grepl("::", x)) "fn"
+    else if (exists(x, mode = "function")) "fn" else "var"
+  }, "", USE.NAMES = FALSE)
+  # columnas de los data frames del entorno (para filter(), aes(), mutate()...)
+  cols <- unique(unlist(lapply(ls(globalenv()), function(n) {
+    o <- get(n, globalenv()); if (is.data.frame(o)) names(o) }), use.names = FALSE))
+  c(if (nzchar(fun)) .sig(fun) else "", paste0(kind, "\t", cc), if (length(cols)) paste0("col\t", cols))
+}
