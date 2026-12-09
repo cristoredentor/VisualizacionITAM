@@ -1,0 +1,401 @@
+"Operador","Tipo de Red","Modelo","Tasa de bajada","Tasa de subida","Tasa de perdida","RTTAvg"
+"AT&T"," LTE","Honor X8",27.18,3.4,0.61,44
+"Telcel"," HSPA+","Pixel 7",6.33,2.66,0.35,75
+"Movistar"," HSPA+","iPhone 14",5.88,6.07,2.2,96
+"AT&T"," UMTS","Galaxy S23",6.7,3.69,1.51,105
+"AT&T"," LTE","Redmi Note 12",19.17,5.16,0.36,56
+"Movistar"," LTE","Honor X8",24.9,5.97,1.31,41
+"Altán"," EV-DO","Galaxy S23",3.57,0.47,1.45,119
+"Telcel"," LTE","Redmi Note 12",27.78,8.58,1.06,70
+"Telcel"," LTE","Galaxy S23",18.99,6.27,1.44,53
+"Telcel"," HSPA+","Honor X8",8.47,2.04,0.47,111
+"AT&T"," HSPA+","Pixel 7",11.07,2.95,1.49,69
+"AT&T"," LTE","Honor X8",16.72,5.22,1.88,43
+"AT&T"," UMTS","Pixel 7",3.88,2.15,0.82,118
+"Movistar"," LTE","iPhone 14",17.94,9.12,2.88,68
+"Movistar"," HSPA+","Pixel 7",6.47,3.47,1.26,72
+"Telcel"," UMTS","Redmi Note 12",4.45,2.12,0.4,104
+"Movistar"," EV-DO","iPhone 14",3.63,1.33,2.52,172
+"Movistar"," LTE","iPhone 14",22.77,3,1.54,62
+"AT&T"," LTE","Moto G84",24.73,8.62,1.63,52
+"AT&T"," UMTS","Pixel 7",4.07,1.8,1.04,117
+"Telcel"," UMTS","iPhone 14",3.95,1.67,2.77,144
+"Movistar"," LTE","Redmi Note 12",12.7,6.05,0.52,87
+"Telcel"," LTE","Pixel 7",33.62,8.11,0.92,56
+"Movistar"," LTE","Honor X8",36.65,7.23,1.8,63
+"Telcel"," GPRS","Galaxy S23",0.11,0.02,1.52,674
+"Telcel"," HSPA+","Honor X8",11.68,7.3,0.3,102
+"Telcel"," EDGE","Moto G84",0.36,0.07,2.27,439
+"Telcel"," EDGE","Honor X8",0.3,0.09,1.51,391
+"AT&T"," LTE","Honor X8",23.54,12.38,1.67,60
+"Telcel"," UMTS","Pixel 7",3.46,0.77,0.77,137
+"Telcel"," EDGE","Pixel 7",0.45,0.16,1.41,533
+"Altán"," LTE","Pixel 7",25.29,6.77,0.89,73
+"Movistar"," LTE","Honor X8",22.08,6.69,1.22,36
+"Telcel"," HSPA+","Pixel 7",8.69,1.54,0.76,78
+"AT&T"," GPRS","Redmi Note 12",0.09,0.02,2.06,1224
+"Telcel"," LTE","Galaxy S23",28.34,9.09,1.91,68
+"AT&T"," LTE","Galaxy S23",36.1,6.55,0.29,35
+"Telcel"," LTE","iPhone 14",13.6,12.49,1.87,59
+"Telcel"," LTE","Honor X8",17.84,7.91,1.58,52
+"AT&T"," HSPA+","Honor X8",17.29,3.31,0.89,128
+"Telcel"," HSPA+","iPhone 14",8.97,3.21,1.69,78
+"Telcel"," LTE","Moto G84",38.58,9.09,1.41,50
+"Altán"," EDGE","Honor X8",0.26,0.21,1.38,562
+"AT&T"," EDGE","Pixel 7",0.53,0.17,0.54,322
+"Telcel"," HSPA+","Redmi Note 12",7.03,4.6,0.9,79
+"Altán"," EDGE","iPhone 14",0.26,0.23,2.03,289
+"Telcel"," LTE","Galaxy S23",24.4,6.5,1.42,44
+"AT&T"," HSPA+","Galaxy S23",8.63,3.26,1.24,65
+"Telcel"," EV-DO","Galaxy S23",2.1,2.29,1.11,157
+"Telcel"," GPRS","Galaxy S23",0.05,0.02,2.27,577
+"Altán"," GPRS","Pixel 7",0.09,0.04,1.24,842
+"Telcel"," HSPA+","iPhone 14",6.5,3.76,2.17,81
+"Telcel"," LTE","Redmi Note 12",31.4,17.41,0.97,56
+"Telcel"," LTE","iPhone 14",34.6,14.59,2.21,46
+"Movistar"," GPRS","Redmi Note 12",0.05,0.03,1.82,729
+"AT&T"," UMTS","iPhone 14",2.28,1.87,1.92,178
+"Telcel"," LTE","Pixel 7",10.2,2.33,0.22,59
+"AT&T"," LTE","Honor X8",28.91,7.51,1.24,67
+"Telcel"," EV-DO","iPhone 14",2.12,1.43,2.38,138
+"AT&T"," LTE","Galaxy S23",31.4,20.6,1.57,55
+"Telcel"," LTE","Honor X8",20.44,8.11,0.99,45
+"AT&T"," HSPA+","Moto G84",5.95,4.27,2.23,71
+"AT&T"," HSPA+","iPhone 14",6.99,3.44,2.86,60
+"AT&T"," LTE","iPhone 14",22.37,4.67,2.13,44
+"Telcel"," LTE","Moto G84",44.57,7.98,2.73,64
+"Telcel"," EV-DO","Galaxy S23",3.53,1.4,0.8,160
+"AT&T"," LTE","Galaxy S23",12.54,8.65,1.1,58
+"Telcel"," LTE","iPhone 14",18.45,10.33,2.66,57
+"Telcel"," LTE","Redmi Note 12",14.48,7.69,0.61,56
+"Telcel"," HSPA+","Galaxy S23",6.53,2.78,2.08,73
+"AT&T"," UMTS","Redmi Note 12",5.45,2.21,0.57,103
+"Telcel"," LTE","Redmi Note 12",18.88,4.59,1.51,64
+"Altán"," EV-DO","Honor X8",4.52,1.47,1.01,129
+"AT&T"," UMTS","Galaxy S23",4.57,1.55,1.48,127
+"Telcel"," LTE","Moto G84",22.39,2.71,1.98,48
+"AT&T"," GPRS","Galaxy S23",0.14,0.02,0.88,451
+"Movistar"," HSPA+","Galaxy S23",7.89,5.58,1.48,117
+"AT&T"," EDGE","Galaxy S23",0.39,0.05,1.51,371
+"Movistar"," LTE","iPhone 14",72.73,13.77,2.72,51
+"Movistar"," GPRS","iPhone 14",0.07,0.05,1.58,722
+"Altán"," EV-DO","Redmi Note 12",5.8,1.74,1.54,237
+"Telcel"," HSPA+","Moto G84",5.45,3.23,1.75,91
+"AT&T"," UMTS","Moto G84",4.62,1.18,1.62,171
+"Telcel"," LTE","iPhone 14",18.17,4.14,2.56,68
+"AT&T"," LTE","Honor X8",12.91,7.46,1.35,48
+"Telcel"," LTE","Redmi Note 12",17.72,7.04,1.34,65
+"AT&T"," GPRS","Moto G84",0.18,0.06,2.61,677
+"AT&T"," HSPA+","Moto G84",8.88,3.69,1.77,111
+"AT&T"," LTE","iPhone 14",18.05,6.22,1.22,65
+"Telcel"," LTE","Galaxy S23",31.81,11.49,1.24,50
+"AT&T"," LTE","iPhone 14",17.25,10.74,1.99,38
+"Telcel"," LTE","Galaxy S23",23.9,6.33,1.54,61
+"Telcel"," LTE","Pixel 7",24.27,9.3,0.02,59
+"Movistar"," UMTS","Galaxy S23",3.63,1.15,1.15,104
+"Movistar"," LTE","Honor X8",19.29,5.86,0.97,64
+"Altán"," EDGE","Pixel 7",0.63,0.09,0.69,358
+"AT&T"," LTE","Galaxy S23",20.8,6.56,1.18,82
+"AT&T"," EV-DO","iPhone 14",6.64,0.73,1.84,145
+"AT&T"," UMTS","Pixel 7",3.91,2.05,1.68,109
+"Telcel"," LTE","iPhone 14",20.17,10.01,2.01,76
+"Altán"," LTE","Honor X8",17.76,7.35,0.55,31
+"AT&T"," LTE","Pixel 7",8.01,14.79,0.26,53
+"AT&T"," HSPA+","Galaxy S23",4.89,4.07,1.51,111
+"AT&T"," LTE","Honor X8",21.27,10.17,2.13,56
+"Telcel"," HSPA+","Honor X8",7.33,2.84,1.5,90
+"AT&T"," HSPA+","Redmi Note 12",16.41,5.87,0.26,105
+"AT&T"," EV-DO","Moto G84",3.49,1.14,1.77,101
+"Telcel"," EDGE","iPhone 14",0.29,0.1,1.71,337
+"Telcel"," GPRS","Honor X8",0.11,0.04,0.63,584
+"Telcel"," LTE","Pixel 7",17.08,5.58,0.84,50
+"Telcel"," LTE","Pixel 7",23.34,5.01,2.02,69
+"Telcel"," EV-DO","Honor X8",3.88,1.84,1.91,123
+"Telcel"," GPRS","Redmi Note 12",0.08,0.04,0.2,621
+"AT&T"," HSPA+","iPhone 14",8.76,5.05,2.3,74
+"Telcel"," GPRS","Pixel 7",0.07,0.04,1.1,431
+"Telcel"," EDGE","Redmi Note 12",0.31,0.13,1.35,601
+"Movistar"," UMTS","Honor X8",7.02,1.01,1.42,140
+"Telcel"," HSPA+","Redmi Note 12",9.55,2.68,1.66,84
+"AT&T"," EDGE","Honor X8",0.25,0.11,0.57,427
+"Telcel"," LTE","Galaxy S23",18.27,11.31,1.9,56
+"Telcel"," LTE","Redmi Note 12",15.41,7.15,0.73,50
+"Telcel"," LTE","Redmi Note 12",25.62,10.1,0.65,44
+"Telcel"," UMTS","Honor X8",3.79,1.87,1.74,107
+"AT&T"," LTE","Moto G84",24.32,6.7,2.86,38
+"Telcel"," LTE","Galaxy S23",24.5,4.53,1.7,36
+"Telcel"," UMTS","iPhone 14",1.45,1.37,2.49,79
+"Telcel"," HSPA+","Galaxy S23",6.97,2.88,1.29,73
+"Telcel"," LTE","Redmi Note 12",46.76,4.06,1.03,53
+"Telcel"," UMTS","Galaxy S23",4.5,1.28,0.81,92
+"Movistar"," EV-DO","Pixel 7",2.95,1.81,0.89,178
+"Telcel"," EV-DO","iPhone 14",3.72,0.81,2.84,121
+"Telcel"," UMTS","iPhone 14",5.11,1.12,2.8,99
+"Movistar"," HSPA+","Honor X8",5.98,6.69,1.14,93
+"Telcel"," UMTS","Redmi Note 12",4.21,1.52,0.97,118
+"Telcel"," GPRS","Pixel 7",0.1,0.01,0.1,495
+"Telcel"," LTE","Pixel 7",23.87,4.7,0,73
+"Telcel"," EDGE","Honor X8",0.32,0.29,1.5,384
+"Movistar"," LTE","Moto G84",20.37,12.18,1.41,72
+"AT&T"," HSPA+","iPhone 14",6.6,3.1,2.14,104
+"AT&T"," UMTS","Pixel 7",3.75,0.67,1.12,148
+"Telcel"," UMTS","Pixel 7",4.83,0.69,1.53,91
+"Telcel"," EDGE","Redmi Note 12",0.28,0.07,1.55,317
+"Telcel"," HSPA+","iPhone 14",9.6,1.89,2.58,84
+"AT&T"," HSPA+","Redmi Note 12",10.36,2.92,0.73,62
+"Telcel"," LTE","Galaxy S23",30.69,12.41,2.05,62
+"Telcel"," LTE","Honor X8",12.54,6.38,0.77,60
+"Telcel"," UMTS","Pixel 7",4.39,1.07,0.35,120
+"Telcel"," UMTS","Moto G84",5.97,0.91,1.18,81
+"Telcel"," EV-DO","Honor X8",3.48,0.66,1.22,124
+"Altán"," UMTS","Galaxy S23",2.19,1.24,1.8,139
+"Movistar"," UMTS","iPhone 14",4.06,0.88,2.65,103
+"Telcel"," LTE","Moto G84",34.44,15.36,2.32,54
+"AT&T"," UMTS","Redmi Note 12",2.97,1.31,0.98,124
+"Telcel"," EDGE","Honor X8",0.37,0.18,1.04,507
+"Telcel"," HSPA+","Pixel 7",7.38,2.56,0.81,91
+"Telcel"," UMTS","Moto G84",6.06,1.51,2.08,109
+"Altán"," EDGE","Honor X8",0.53,0.08,1.76,418
+"Telcel"," HSPA+","Galaxy S23",10.54,2.41,1.17,71
+"Telcel"," LTE","iPhone 14",26.2,6.42,1.53,28
+"Altán"," LTE","Pixel 7",21.12,7.14,0,54
+"Telcel"," EV-DO","Galaxy S23",6.65,1.17,0.84,114
+"Telcel"," EDGE","Pixel 7",0.5,0.13,0.44,312
+"Telcel"," LTE","iPhone 14",13.84,10.5,1.82,78
+"Movistar"," EV-DO","Honor X8",1.92,0.79,1.32,161
+"Telcel"," UMTS","Honor X8",4.18,2.16,0.78,149
+"AT&T"," EV-DO","Moto G84",2.76,1.33,1.66,208
+"Telcel"," EDGE","Moto G84",0.38,0.07,1.28,295
+"Telcel"," UMTS","Redmi Note 12",3.63,0.87,0.34,119
+"AT&T"," UMTS","Redmi Note 12",3.46,2.73,0.73,156
+"Movistar"," HSPA+","Pixel 7",13.33,3.57,0.11,98
+"AT&T"," LTE","iPhone 14",30.33,6.79,1.74,49
+"Telcel"," HSPA+","Galaxy S23",12.15,3.67,2.72,89
+"Movistar"," HSPA+","Honor X8",9.41,1.96,1.29,66
+"Movistar"," HSPA+","Redmi Note 12",12.74,2.99,0.59,114
+"Telcel"," UMTS","Galaxy S23",2.43,1.94,1.47,147
+"Telcel"," LTE","Redmi Note 12",13.66,6.24,1.25,46
+"Telcel"," EV-DO","Honor X8",4.68,0.83,1.35,202
+"Telcel"," LTE","Redmi Note 12",18.81,5.64,0.8,76
+"AT&T"," UMTS","Pixel 7",4.64,2.59,0.09,83
+"Telcel"," LTE","Galaxy S23",41.72,9.33,1.36,85
+"AT&T"," UMTS","Redmi Note 12",3.64,0.81,1.47,112
+"Telcel"," EV-DO","Honor X8",2.15,0.83,1.25,198
+"Movistar"," EV-DO","Redmi Note 12",1.1,0.48,1.09,91
+"Telcel"," EDGE","Pixel 7",0.33,0.12,0.83,380
+"Telcel"," LTE","Pixel 7",20.62,8.51,1.1,57
+"Movistar"," EDGE","iPhone 14",0.49,0.11,3.03,347
+"AT&T"," LTE","iPhone 14",18.27,4.91,2.37,62
+"Telcel"," EV-DO","Moto G84",2.79,0.53,1.06,111
+"AT&T"," HSPA+","Honor X8",9.06,2.67,1.37,83
+"Telcel"," HSPA+","Honor X8",10.71,1.3,1,69
+"Telcel"," UMTS","Moto G84",5.24,2.18,1.85,125
+"AT&T"," UMTS","Galaxy S23",3.3,1.11,1.18,114
+"Telcel"," GPRS","Redmi Note 12",0.09,0.01,1.53,640
+"Altán"," HSPA+","Redmi Note 12",10.75,5.01,0.9,107
+"Telcel"," LTE","Pixel 7",22.56,8.81,1.06,49
+"Telcel"," GPRS","Galaxy S23",0.13,0.01,1.28,601
+"AT&T"," LTE","Pixel 7",11.81,6.89,2.03,55
+"AT&T"," UMTS","Honor X8",5.21,0.97,1.13,113
+"AT&T"," EDGE","Pixel 7",0.54,0.21,1.02,472
+"Altán"," UMTS","Pixel 7",2.72,3.14,0.63,153
+"Telcel"," LTE","Moto G84",23.15,8.16,1.55,89
+"Telcel"," EDGE","Redmi Note 12",0.25,0.18,0.93,350
+"Telcel"," HSPA+","Moto G84",8.38,5.98,2.42,138
+"AT&T"," UMTS","iPhone 14",4.25,1.23,2.88,125
+"Telcel"," EDGE","iPhone 14",0.33,0.15,2.01,231
+"Telcel"," EV-DO","iPhone 14",6.15,0.98,2.11,97
+"Movistar"," LTE","Galaxy S23",21.31,6.05,2.08,41
+"AT&T"," EV-DO","iPhone 14",1.93,1.26,2.87,105
+"Telcel"," LTE","Pixel 7",16.89,6.91,0.61,58
+"Telcel"," HSPA+","iPhone 14",8.49,4.74,2.02,136
+"Telcel"," HSPA+","Galaxy S23",8.12,2.85,2.09,96
+"Telcel"," UMTS","Pixel 7",5.22,0.98,0.99,110
+"AT&T"," LTE","Honor X8",17.3,9.41,0.75,46
+"AT&T"," HSPA+","Honor X8",11.51,4.72,1.59,129
+"Telcel"," LTE","Galaxy S23",19.63,4.18,0.11,48
+"Telcel"," LTE","Honor X8",14.72,4.43,1.66,67
+"Movistar"," EDGE","Moto G84",0.34,0.13,2.04,279
+"AT&T"," LTE","Honor X8",17.64,8.11,1.46,48
+"Telcel"," LTE","Pixel 7",22.11,6.09,1.11,38
+"AT&T"," LTE","Galaxy S23",38.9,13.95,1.32,47
+"Telcel"," HSPA+","Moto G84",9.19,1.72,1.76,120
+"Movistar"," LTE","Honor X8",20.82,4.26,0.75,50
+"Telcel"," HSPA+","iPhone 14",5.68,2.85,1.41,106
+"Movistar"," GPRS","Honor X8",0.09,0.03,1.51,419
+"Telcel"," LTE","Redmi Note 12",20.66,4.88,0.37,51
+"Telcel"," LTE","iPhone 14",36.89,11.61,2.77,54
+"Telcel"," UMTS","Galaxy S23",2.12,1.29,2.1,101
+"Altán"," EV-DO","Galaxy S23",2.31,0.69,1.37,161
+"Telcel"," GPRS","iPhone 14",0.07,0.02,2.19,495
+"Telcel"," LTE","Moto G84",22.53,5.35,2.55,60
+"Telcel"," HSPA+","Pixel 7",7.65,3.88,0.85,96
+"Telcel"," EDGE","Moto G84",0.37,0.08,2.11,450
+"AT&T"," LTE","Moto G84",52.29,7.74,2.16,72
+"Telcel"," LTE","Galaxy S23",19.22,4.6,2.19,70
+"AT&T"," EV-DO","Honor X8",3.21,1.08,1.04,190
+"AT&T"," LTE","Pixel 7",16.97,8.2,0.85,59
+"Telcel"," UMTS","Pixel 7",6.14,2.44,0.56,91
+"AT&T"," LTE","Galaxy S23",14.29,7.37,0.81,71
+"Telcel"," EV-DO","Redmi Note 12",2.67,1.49,0,214
+"Telcel"," GPRS","Honor X8",0.09,0.01,0.82,720
+"AT&T"," UMTS","Moto G84",5.67,1.68,1.83,101
+"Movistar"," EV-DO","iPhone 14",3.39,1.07,1.76,149
+"Movistar"," EDGE","iPhone 14",0.44,0.21,2.08,335
+"AT&T"," HSPA+","Honor X8",5.82,1.85,1.28,94
+"Telcel"," GPRS","Moto G84",0.07,0.04,2.32,689
+"Telcel"," HSPA+","Pixel 7",9.2,2.82,0,54
+"Altán"," EDGE","Honor X8",0.51,0.12,2.29,580
+"Telcel"," LTE","Pixel 7",21.88,7.61,0.86,64
+"Movistar"," UMTS","Redmi Note 12",3.85,1.62,1.39,140
+"Movistar"," LTE","Moto G84",22.61,6.02,0.91,49
+"Telcel"," LTE","Redmi Note 12",15.04,8.65,1.68,44
+"AT&T"," LTE","Pixel 7",13.38,9,0.85,72
+"Telcel"," UMTS","Honor X8",4.88,1.34,0.95,83
+"AT&T"," EV-DO","iPhone 14",2.26,0.92,1.79,188
+"Telcel"," LTE","Moto G84",24.34,17.35,1.75,34
+"Telcel"," HSPA+","Redmi Note 12",6.08,2.1,0.49,101
+"Telcel"," GPRS","Pixel 7",0.06,0.03,0.47,499
+"Movistar"," UMTS","Redmi Note 12",4.29,1.86,0,96
+"Telcel"," UMTS","iPhone 14",2.82,1.57,1.97,97
+"Telcel"," LTE","Moto G84",20.78,12.94,1.32,58
+"Telcel"," LTE","Pixel 7",23.85,9.18,0.2,77
+"AT&T"," HSPA+","Redmi Note 12",16.66,4.45,0.54,96
+"AT&T"," GPRS","Moto G84",0.06,0.04,2.2,869
+"Telcel"," EDGE","Redmi Note 12",0.41,0.07,0.57,429
+"AT&T"," LTE","Pixel 7",28.15,7.48,1.61,30
+"Telcel"," LTE","iPhone 14",49.77,9.94,3.19,58
+"Telcel"," LTE","Galaxy S23",40.88,14.55,0.72,46
+"AT&T"," UMTS","iPhone 14",5.76,0.67,1.81,158
+"Telcel"," LTE","Honor X8",35.05,5.18,1.15,40
+"AT&T"," EDGE","Moto G84",0.31,0.18,1.43,314
+"Telcel"," HSPA+","Redmi Note 12",13.78,4.94,1.58,86
+"Movistar"," LTE","Pixel 7",17.71,6.25,0.88,70
+"Telcel"," LTE","Moto G84",27.67,4.01,1.39,52
+"Telcel"," HSPA+","Redmi Note 12",9.9,2.25,0.64,117
+"Telcel"," UMTS","Galaxy S23",3.52,2.64,0.96,146
+"Telcel"," LTE","Redmi Note 12",25.38,3.12,0.66,65
+"Telcel"," HSPA+","Honor X8",12.82,2.93,1.75,49
+"Movistar"," LTE","Pixel 7",27.45,9.64,0.32,52
+"Telcel"," LTE","Pixel 7",14.93,7.31,1.11,56
+"Telcel"," HSPA+","Redmi Note 12",5.43,3.27,0.77,121
+"Telcel"," HSPA+","Pixel 7",8.82,6.36,0,94
+"Telcel"," EDGE","Redmi Note 12",0.23,0.11,0.51,418
+"AT&T"," GPRS","Honor X8",0.08,0.03,0.37,794
+"Telcel"," HSPA+","Honor X8",9.44,2.77,2.14,100
+"Telcel"," LTE","Pixel 7",18.46,9.43,0.93,44
+"Movistar"," UMTS","Galaxy S23",2.33,1.26,1.57,80
+"Altán"," LTE","Honor X8",18.77,8.84,1.21,45
+"Telcel"," LTE","Honor X8",18.92,7.36,1.32,35
+"Telcel"," HSPA+","Moto G84",5.31,8.62,1.65,63
+"Telcel"," LTE","Pixel 7",27.11,15.23,0.6,57
+"AT&T"," GPRS","iPhone 14",0.08,0.02,1.66,663
+"Telcel"," HSPA+","Galaxy S23",9.69,2.67,1.41,70
+"Altán"," LTE","Honor X8",27.12,4.36,1.15,60
+"Telcel"," LTE","Moto G84",33.03,5,1.32,46
+"Telcel"," EDGE","Honor X8",0.22,0.06,1.27,471
+"AT&T"," HSPA+","Honor X8",21.46,4.31,0.54,70
+"Telcel"," LTE","Redmi Note 12",17.38,5.24,1.02,62
+"Telcel"," LTE","iPhone 14",22.7,7.32,2.07,44
+"Telcel"," LTE","Honor X8",26.64,15.65,1.65,52
+"Telcel"," LTE","Pixel 7",18.63,10.01,0.8,37
+"Telcel"," LTE","Redmi Note 12",32.6,4.58,1.17,44
+"Movistar"," EDGE","Honor X8",0.31,0.09,1.92,576
+"AT&T"," EDGE","iPhone 14",0.33,0.06,2.26,335
+"Altán"," LTE","Honor X8",51.2,4.73,1.63,43
+"Telcel"," EDGE","Honor X8",0.36,0.22,1.03,353
+"Telcel"," LTE","Galaxy S23",25.67,9.25,1.23,75
+"Telcel"," EV-DO","Pixel 7",1.47,0.62,0.66,161
+"Telcel"," HSPA+","iPhone 14",10,4.24,1.63,87
+"Telcel"," EV-DO","Moto G84",3.12,1.46,1.89,242
+"Movistar"," HSPA+","Moto G84",5.6,2.14,1.93,92
+"AT&T"," GPRS","Honor X8",0.07,0.03,0.7,780
+"Telcel"," LTE","Moto G84",16.01,8.04,1.77,42
+"AT&T"," HSPA+","Moto G84",6.9,3.81,2,114
+"Telcel"," LTE","Moto G84",21.43,10.6,1.51,56
+"Telcel"," LTE","Galaxy S23",22.71,9.54,0.98,55
+"Altán"," LTE","Pixel 7",23.91,7.84,0.86,80
+"Telcel"," LTE","Redmi Note 12",35.22,22.16,0.22,61
+"Telcel"," UMTS","iPhone 14",3.49,1.43,2.72,158
+"Telcel"," LTE","Pixel 7",22.02,3.85,0.74,61
+"AT&T"," HSPA+","Moto G84",10.28,2.29,1.29,76
+"AT&T"," HSPA+","iPhone 14",12.54,2.86,1.87,63
+"AT&T"," LTE","Galaxy S23",14.77,10.88,1.87,59
+"Telcel"," EV-DO","Moto G84",3.15,0.61,1.65,118
+"AT&T"," HSPA+","Honor X8",10.02,1.93,1.15,97
+"AT&T"," LTE","iPhone 14",13.98,6.87,2.4,59
+"Telcel"," UMTS","Honor X8",2.63,1.88,1.67,91
+"Altán"," LTE","Honor X8",34.17,10.4,0.99,50
+"Altán"," HSPA+","Moto G84",12.41,2.91,2.06,71
+"Movistar"," UMTS","Galaxy S23",3.38,1.03,1.48,194
+"Altán"," UMTS","Galaxy S23",4.59,3.54,1.61,153
+"Telcel"," EDGE","Pixel 7",0.33,0.15,0.95,359
+"Telcel"," EV-DO","Redmi Note 12",2.37,1.13,1.14,197
+"Movistar"," HSPA+","Pixel 7",12.71,4.19,0.9,109
+"Movistar"," EV-DO","Redmi Note 12",2.45,0.8,0.71,135
+"Telcel"," UMTS","Galaxy S23",4.41,1.61,1.67,111
+"Telcel"," LTE","Galaxy S23",27,9.29,1.59,44
+"AT&T"," UMTS","Redmi Note 12",6.3,1.1,1.1,134
+"Telcel"," HSPA+","Galaxy S23",7.53,3,1.35,84
+"AT&T"," UMTS","Honor X8",6.71,1.84,1.35,128
+"Telcel"," LTE","Pixel 7",45.82,4.12,0.64,73
+"AT&T"," LTE","Honor X8",22.97,12.19,1.31,73
+"Telcel"," HSPA+","iPhone 14",7.06,3.08,1.67,94
+"Telcel"," EDGE","Pixel 7",0.27,0.1,1.75,380
+"Movistar"," HSPA+","Honor X8",7.83,2.45,1.28,131
+"AT&T"," LTE","Redmi Note 12",26.37,14.46,0.85,47
+"AT&T"," LTE","Redmi Note 12",35.62,6.65,0.28,34
+"AT&T"," EDGE","iPhone 14",0.35,0.12,2.06,330
+"AT&T"," EV-DO","Moto G84",2.3,0.85,1.91,96
+"Telcel"," UMTS","Moto G84",3.51,1.02,1.94,107
+"AT&T"," LTE","Redmi Note 12",32.9,9.71,0.86,57
+"Telcel"," GPRS","Moto G84",0.05,0.03,1.74,881
+"Telcel"," EDGE","iPhone 14",0.35,0.13,2.31,399
+"AT&T"," UMTS","Redmi Note 12",3.4,1.12,1.34,132
+"Telcel"," HSPA+","iPhone 14",12.86,4.94,1.78,119
+"AT&T"," HSPA+","Redmi Note 12",10.69,4.11,0.8,75
+"Telcel"," HSPA+","iPhone 14",8.59,3.92,1.6,118
+"AT&T"," EV-DO","iPhone 14",1.65,1.3,1.86,142
+"Telcel"," EV-DO","Galaxy S23",3.37,1.77,0.92,160
+"Altán"," EDGE","Pixel 7",0.23,0.17,0.47,379
+"AT&T"," HSPA+","Moto G84",7.91,2.71,2.33,75
+"Telcel"," HSPA+","Redmi Note 12",16.25,3.88,1.34,112
+"Movistar"," EDGE","Pixel 7",0.65,0.12,0.55,348
+"Telcel"," HSPA+","iPhone 14",13.85,6.74,2.21,99
+"AT&T"," UMTS","Redmi Note 12",4.46,0.87,1.01,119
+"Telcel"," HSPA+","Galaxy S23",7.71,3.69,2.55,72
+"AT&T"," EDGE","Honor X8",0.41,0.09,0.57,214
+"Altán"," LTE","Galaxy S23",29.47,3.82,1.35,49
+"AT&T"," LTE","Galaxy S23",29.88,6.36,1.62,58
+"Telcel"," EV-DO","Galaxy S23",2,0.72,1.11,130
+"Telcel"," EV-DO","Moto G84",2.08,1.11,1.78,113
+"Movistar"," LTE","Moto G84",16.18,9.01,1.31,37
+"Movistar"," EV-DO","Redmi Note 12",3.57,1.13,0.81,141
+"Movistar"," HSPA+","Redmi Note 12",5.84,3.32,1.39,92
+"Movistar"," UMTS","Honor X8",5.58,1.94,1.2,167
+"Telcel"," EDGE","iPhone 14",0.21,0.1,2.14,392
+"Telcel"," LTE","Galaxy S23",25.44,2.62,1.46,79
+"Movistar"," LTE","Moto G84",21.24,12.08,1.32,55
+"AT&T"," LTE","Moto G84",22.69,7.35,0.65,49
+"AT&T"," HSPA+","Pixel 7",18.56,4.47,0.97,97
+"Telcel"," UMTS","iPhone 14",4.06,1.82,1.62,118
+"Movistar"," GPRS","iPhone 14",0.08,0.03,0.77,636
+"Telcel"," UMTS","Galaxy S23",3.73,1.92,1.41,86
+"Telcel"," LTE","iPhone 14",28.73,4.6,1.56,50
+"Telcel"," HSPA+","Redmi Note 12",15.51,4.03,0.91,61
+"Telcel"," HSPA+","Moto G84",6.67,5.53,1.63,80
+"Movistar"," HSPA+","Redmi Note 12",10.43,6.13,0.95,113
+"Telcel"," GPRS","Galaxy S23",0.05,0.02,2,259
+"Telcel"," LTE","Moto G84",38.13,6.85,1.3,46
+"AT&T"," LTE","Pixel 7",25.95,11.8,1.14,51
+"AT&T"," EDGE","Moto G84",0.6,0.1,1.73,280
+"Telcel"," LTE","Honor X8",18.62,9.57,0.88,39
+"Altán"," UMTS","Pixel 7",4.65,1.34,0.47,188
+"Telcel"," UMTS","Honor X8",6.43,1.12,0.94,144
+"Telcel"," GPRS","Honor X8",0.1,0.03,0.89,491
+"AT&T"," EDGE","Redmi Note 12",0.48,0.12,0.24,400
+"Telcel"," EDGE","Redmi Note 12",0.55,0.1,0.61,333
+"Movistar"," LTE","iPhone 14",19.8,6.09,2.34,43
+"Telcel"," EDGE","iPhone 14",0.37,0.16,1.93,432
+"Altán"," HSPA+","Redmi Note 12",9.78,6.78,0.52,107
+"Telcel"," LTE","Redmi Note 12",18.88,6.58,1.13,42

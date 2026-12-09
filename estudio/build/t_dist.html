@@ -1,0 +1,147 @@
+<section class="panel" id="p-dist" role="tabpanel" aria-labelledby="tab-dist" data-block="dist">
+  <div class="layout"><nav class="toc" aria-label="Conceptos de distribuciones"></nav><div class="content"><div class="toc-mobile"></div>
+<h2 class="block-title">Distribuciones y gráficas radiales</h2>
+<p class="block-intro">Fuente: presentación 5 «Gráficas para sumarización de datos» y «Gráficas con eje radial», práctica 3, el práctico del Primer Parcial (caja y pastel) y la pregunta 4 del final (pirámide hombres/mujeres) y 7 (boxplot e histograma de residuales en Tableau).</p>
+
+<article class="concept" id="c-dist-hist" data-level="1" data-minutes="25">
+  <header>
+    <h3>Histograma y gráfica de densidad</h3>
+    <span class="badge lvl1">Nivel 1 · Imp 8</span>
+    <span class="badge time">25 min</span>
+    <label class="done"><input type="checkbox" data-track="c-dist-hist"> Dominado</label>
+  </header>
+  <p class="tldr"><strong>En una frase:</strong> el <b>histograma</b> crea datos derivados —la llave son casillas (bins) de una variable continua y el valor es la cuenta— y su forma cambia mucho con el ancho de la casilla; la <b>densidad</b> suaviza con un kernel (promedios ponderados) y no depende de bins.</p>
+  <ol class="steps">
+    <li><code>ggplot(iris, aes(Sepal.Width)) + geom_histogram(binwidth = 0.1)</code> o <code>bins = 20</code>. Prueba varios: con 4 bins se pierde la forma; con demasiados, todo es ruido.</li>
+    <li>Variable categórica → no es histograma: <code>geom_bar()</code> (o <code>geom_histogram(stat = "count")</code>), sin binwidth.</li>
+    <li>Densidad: <code>geom_density(adjust = 2)</code> (adjust &gt; 1 suaviza más). Se aproxima a la función de densidad de probabilidad.</li>
+    <li>Histograma y densidad juntos: <code>geom_histogram(aes(y = after_stat(density)), bins = 10) + geom_density()</code> (la vieja sintaxis: <code>..density..</code>).</li>
+    <li>Comparar grupos: <code>aes(cty, fill = factor(cyl)) + geom_density(alpha = .5)</code> o <code>+ facet_wrap(~cyl)</code>.</li>
+    <li>Histograma de residuales (pregunta 7 del final): <code>modelo &lt;- lm(Sales ~ TV, data = ventas); ventas$res &lt;- residuals(modelo)</code> → <code>geom_histogram(aes(res))</code>. Si tiene forma de campana centrada en 0, el modelo lineal es razonable.</li>
+  </ol>
+  <details class="why"><summary>¿Por qué importa el bin?</summary><p>El nivel de agregación cambia la historia: con bins anchos una distribución bimodal parece unimodal. Por eso el histograma permite controlar ancho o número de casillas (geom_bar no) y por eso la densidad, que no depende de bins, es «más precisa para determinar la forma».</p></details>
+  <ul class="traps">
+    <li>Histograma ≠ barras: en el histograma las barras se tocan porque la llave es continua y ordenada.</li>
+    <li>La densidad puede sugerir valores fuera del rango real (colas suavizadas).</li>
+  </ul>
+  <details class="model"><summary>Respuesta modelo de examen</summary><p>El histograma resume una variable cuantitativa continua: divide su rango en casillas y cuenta cuántas observaciones caen en cada una; muestra dónde se concentran los valores, máximos, mínimos, valores inusuales y la forma de la distribución. Su debilidad es que la forma depende del ancho o número de casillas. La gráfica de densidad estima una curva suave con kernels (promedios ponderados), no depende de bins y por eso describe mejor la forma, aunque oculta las cuentas.</p></details>
+  <div class="exam">Preguntas: <span class="qref">Pres.5 lám. 2–9</span> <span class="qref">F#P7 (residuales)</span></div>
+  <details class="check"><summary>Ponte a prueba</summary><ol><li>¿Qué parámetro de geom_histogram no existe en geom_bar?</li><li>¿Qué indica un histograma de residuales sesgado?</li></ol></details>
+</article>
+
+<article class="concept" id="c-dist-box" data-level="1" data-minutes="25">
+  <header>
+    <h3>Caja y bigotes y violín</h3>
+    <span class="badge lvl1">Nivel 1 · Imp 9</span>
+    <span class="badge time">25 min</span>
+    <label class="done"><input type="checkbox" data-track="c-dist-box"> Dominado</label>
+  </header>
+  <p class="tldr"><strong>En una frase:</strong> la caja resume una distribución con 5 números —mediana (línea), Q1 y Q3 (bordes de la caja), bigotes hasta 1.5·IQR y puntos atípicos fuera de ellos— y el <b>violín</b> agrega la densidad girada a los lados para mostrar la forma (por ejemplo, si es bimodal).</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 640 210" role="img" aria-label="Anatomía de la caja: atípico, bigote superior, Q3, mediana, Q1, bigote inferior; a la derecha un violín bimodal con la misma caja">
+      <g font-size="12" fill="var(--ink)">
+        <circle cx="120" cy="18" r="4" fill="none" stroke="var(--accent2)" stroke-width="2"/><text x="135" y="22">atípico (&gt; Q3 + 1.5·IQR)</text>
+        <line x1="120" y1="35" x2="120" y2="60" stroke="var(--line)" stroke-width="1.5"/><line x1="105" y1="35" x2="135" y2="35" stroke="var(--line)" stroke-width="1.5"/><text x="150" y="39">bigote: último dato dentro de 1.5·IQR</text>
+        <rect x="90" y="60" width="60" height="80" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+        <line x1="90" y1="95" x2="150" y2="95" stroke="var(--ink)" stroke-width="3"/>
+        <text x="160" y="64">Q3 (75 %)</text><text x="160" y="99" font-weight="600">mediana</text><text x="160" y="140">Q1 (25 %)</text>
+        <text x="20" y="104" fill="var(--muted)">IQR</text><line x1="50" y1="60" x2="50" y2="140" stroke="var(--muted)"/>
+        <line x1="120" y1="140" x2="120" y2="180" stroke="var(--line)" stroke-width="1.5"/><line x1="105" y1="180" x2="135" y2="180" stroke="var(--line)" stroke-width="1.5"/>
+        <path d="M470 20 C430 50 440 70 455 80 C470 92 470 98 455 110 C430 130 420 160 470 190 C520 160 510 130 485 110 C470 98 470 92 485 80 C500 70 510 50 470 20 Z" fill="var(--box)" stroke="var(--line)"/>
+        <rect x="462" y="60" width="16" height="80" fill="var(--accent-soft)" stroke="var(--accent)"/><line x1="462" y1="95" x2="478" y2="95" stroke="var(--ink)" stroke-width="3"/>
+        <text x="530" y="60">violín:</text><text x="530" y="76">densidad girada</text><text x="530" y="92">a cada lado</text><text x="530" y="120" fill="var(--muted)">dos «panzas» =</text><text x="530" y="136" fill="var(--muted)">bimodal (la caja</text><text x="530" y="152" fill="var(--muted)">no lo muestra)</text>
+      </g>
+    </svg>
+    <figcaption>Lámina 11–13 de la presentación 5.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li><code>ggplot(mpg, aes(class, cty)) + geom_boxplot(varwidth = TRUE, fill = "pink")</code>: una caja por categoría; <code>varwidth</code> hace el ancho proporcional al número de observaciones.</li>
+    <li>Solo algunas categorías: <code>filter(trimws(Tipo.de.Red) %in% c("LTE", "EV-DO", "HSPA+"))</code> antes de graficar (práctico P1, pregunta 4).</li>
+    <li>Violín: <code>geom_violin()</code>; se puede combinar con una caja angosta encima: <code>+ geom_boxplot(width = .1)</code>.</li>
+    <li>Ver los datos además del resumen: <code>+ geom_jitter(width = .2, alpha = .3)</code> (como en la presentación de ggplot con diamonds).</li>
+  </ol>
+  <details class="why"><summary>¿Por qué el violín?</summary><p>Las cajas no muestran la distribución: un dataset normal y uno multimodal pueden dar exactamente la misma caja. El violín añade un KDE girado a cada lado de la caja; igual que la caja identifica rangos, sesgos y patrones, pero además la forma.</p></details>
+  <div class="tradeoff"><strong>Costo / contraste:</strong> la caja es más compacta que un histograma o una densidad, por eso sirve para comparar muchas categorías lado a lado (tipo de influencer vs ventas en el Tableau del final). Pierde la forma y el número de datos (salvo varwidth).</div>
+  <ul class="traps">
+    <li>Los bigotes <b>no</b> son el mínimo y el máximo: llegan hasta el último dato dentro de 1.5·IQR; lo que queda fuera es atípico.</li>
+    <li>IQR = Q3 − Q1 (rango intercuartílico).</li>
+    <li>Nombres con espacios al inicio (« LTE»): <code>filter(Tipo.de.Red == "LTE")</code> devuelve 0 filas.</li>
+  </ul>
+  <details class="model"><summary>Respuesta modelo de examen</summary><p>La gráfica de caja muestra una síntesis estadística de una variable cuantitativa: la línea central es la mediana, los bordes de la caja son el primer y tercer cuartil (25 % y 75 %), los bigotes llegan hasta 1.5 veces el rango intercuartílico desde la caja y los puntos más allá se consideran atípicos. Es ideal para comparar distribuciones entre categorías y detectar atípicos. Como no muestra la forma, el violín añade una densidad (KDE) a cada lado y revela, por ejemplo, distribuciones bimodales.</p></details>
+  <div class="exam">Preguntas: <span class="qref">P1#9</span> <span class="qref">P1-práctico 4</span> <span class="qref">F#P7 (Influencer vs ventas)</span></div>
+  <details class="check"><summary>Ponte a prueba</summary><ol><li>Si Q1 = 40 y Q3 = 60, ¿a partir de qué valor un dato es atípico por arriba?</li><li>¿Qué no muestra una caja que sí muestra un violín?</li></ol></details>
+</article>
+
+<article class="concept" id="c-dist-radial" data-level="1" data-minutes="30">
+  <header>
+    <h3>Gráficas radiales: pastel, Coxcomb, radar (y por qué evitarlas)</h3>
+    <span class="badge lvl1">Nivel 1 · Imp 8</span>
+    <span class="badge time">30 min</span>
+    <label class="done"><input type="checkbox" data-track="c-dist-radial"> Dominado</label>
+  </header>
+  <p class="tldr"><strong>En una frase:</strong> las gráficas con eje polar usan <b>ángulo</b> y <b>área</b>, canales que percibimos mal; el pastel solo es aceptable para <i>partes de un todo</i> con pocas categorías bastante distintas, y en ggplot es una barra apilada con <code>coord_polar(theta = "y")</code>.</p>
+  <ol class="steps">
+    <li><b>Pastel</b>: marcador área, canal ángulo. Deben sumar 100 % (360°). Sugerencias: pocas rebanadas (más de 10 es demasiado), valores razonablemente distintos, empezar a las 12:00 y ordenar.</li>
+    <li>Código: <code>ggplot(df, aes(x = "", y = pct, fill = Operador)) + geom_col(width = 1, color = "white") + coord_polar(theta = "y", start = 0) + theme_void()</code>; porcentaje con <code>geom_text(aes(label = paste0(round(pct), "%")), position = position_stack(vjust = .5))</code>.</li>
+    <li><b>Coxcomb (Nightingale, 1855)</b>: barras con <code>coord_polar()</code>. Codifica longitud en un área: el crecimiento no es lineal y las rebanadas exteriores parecen mayores. Mejor barras.</li>
+    <li><b>Estrella y barras radiales</b>: tamaño y orientación; precisión mucho menor que ejes rectilíneos.</li>
+    <li><b>Radar</b>: puntos y líneas en eje radial; muchos ejes = ilegible, y si se rellenan áreas sugieren información que no está en los datos. Úsalo solo con datos <b>cíclicos</b> (meses, horas).</li>
+    <li>Alternativa casi siempre mejor: barras ordenadas o <b>barras apiladas al 100 %</b> (<code>position = "fill"</code>).</li>
+  </ol>
+  <details class="why"><summary>¿Por qué son tan populares si son malas?</summary><p>El pastel comunica de un vistazo la idea de «parte de un todo» y es familiar. Pero ángulo y área están abajo en el ranking de efectividad: comparar dos rebanadas de 23 % y 27 % es casi imposible, y comparar entre dos pasteles aún más. Los expertos (Few, Cairo) recomiendan evitarlos «el 99.9 % de las veces».</p></details>
+  <ul class="traps">
+    <li>El porcentaje en el pastel se calcula antes: <code>mutate(pct = n / sum(n) * 100)</code> después de <code>count(Operador)</code>.</li>
+    <li><code>coord_polar()</code> sin <code>theta = "y"</code> sobre una barra de x constante da una diana (anillos), no un pastel.</li>
+    <li>Quita ejes y rejillas del pastel: <code>theme_void()</code>.</li>
+  </ul>
+  <details class="model"><summary>Código modelo (práctico P1, pregunta 5)</summary><pre class="code">qos %&gt;% count(Operador) %&gt;%
+  mutate(pct = n / sum(n) * 100) %&gt;%
+  ggplot(aes(x = "", y = pct, fill = Operador)) +
+  geom_col(width = 1, color = "white") +
+  coord_polar(theta = "y", start = 0) +
+  geom_text(aes(label = paste0(round(pct, 1), "%")),
+            position = position_stack(vjust = 0.5)) +
+  labs(title = "Participación de mercado por operador", fill = "Operador") +
+  theme_void()</pre></details>
+  <div class="exam">Preguntas: <span class="qref">P1-práctico 5</span> <span class="qref">P1#8</span> <span class="qref">P1#9</span> <span class="qref">Pres.5 lám. 16–36</span></div>
+  <details class="check"><summary>Ponte a prueba</summary><ol><li>¿Qué canal usa el pastel? ¿Dónde está en el ranking?</li><li>¿Cuándo es aceptable un radar?</li><li>Escribe el pastel desde cero.</li></ol></details>
+</article>
+
+<article class="concept" id="c-dist-piramide" data-level="2" data-minutes="20">
+  <header>
+    <h3>Pirámide y barras divergentes (pregunta 4 del final)</h3>
+    <span class="badge lvl2">Nivel 2 · Imp 7</span>
+    <span class="badge time">20 min</span>
+    <label class="done"><input type="checkbox" data-track="c-dist-piramide"> Dominado</label>
+  </header>
+  <p class="tldr"><strong>En una frase:</strong> para comparar dos grupos (mujeres/hombres) a lo largo de una llave (año o edad) se ponen los valores de un grupo en <b>negativo</b>, se dibujan barras con <code>geom_col</code> y se voltea con <code>coord_flip()</code>; las etiquetas del eje se arreglan con <code>labels = abs</code>.</p>
+  <ol class="steps">
+    <li>Deriva la columna faltante: <code>mutate(InetHombres = InetTot - InetMujeres)</code>.</li>
+    <li>Pasa a largo: <code>pivot_longer(c(InetMujeres, InetHombres), names_to = "Sexo", values_to = "Usuarios")</code>.</li>
+    <li>Niega un grupo: <code>mutate(Usuarios = ifelse(Sexo == "InetMujeres", -Usuarios, Usuarios))</code>.</li>
+    <li><code>ggplot(aes(x = factor(Año), y = Usuarios / 1e6, fill = Sexo)) + geom_col() + coord_flip()</code>.</li>
+    <li>Eje legible: <code>scale_y_continuous(labels = abs)</code> (o <code>function(x) paste0(abs(x), " M")</code>); colores y nombres: <code>scale_fill_manual(values = c(...), labels = c("Hombres", "Mujeres"))</code>.</li>
+  </ol>
+  <details class="why"><summary>¿Por qué funciona?</summary><p>Las dos series comparten la base (cero) en el centro, así que las longitudes de ambos lados se comparan con un canal preciso (longitud alineada) y se ve a la vez la evolución de cada grupo y la brecha entre ellos. Es la forma de la pirámide poblacional.</p></details>
+  <ul class="traps">
+    <li>El examen dejó el eje en −5.0e+07 … 5.0e+07: valores negativos visibles y notación científica. Se corrige con <code>labels</code> y dividiendo entre 1e6.</li>
+    <li>Si no conviertes Año a factor, <code>coord_flip</code> funciona igual pero las barras pueden quedar con huecos o etiquetas decimales.</li>
+  </ul>
+  <details class="model"><summary>Código modelo</summary><pre class="code">df %&gt;%
+  mutate(Hombres = InetTot - InetMujeres, Mujeres = -InetMujeres) %&gt;%
+  select(Año, Mujeres, Hombres) %&gt;%
+  pivot_longer(-Año, names_to = "Sexo", values_to = "Usuarios") %&gt;%
+  ggplot(aes(factor(Año), Usuarios / 1e6, fill = Sexo)) +
+  geom_col(width = 0.8) +
+  coord_flip() +
+  scale_y_continuous(labels = function(x) abs(x)) +
+  scale_fill_manual(values = c(Hombres = "lightblue", Mujeres = "lightgreen")) +
+  labs(title = "Usuarios de internet por sexo, 2015-2024",
+       x = "Año", y = "Millones de usuarios", fill = "Sexo") +
+  theme_minimal()</pre></details>
+  <div class="exam">Preguntas: <span class="qref">F#P4</span></div>
+  <details class="check"><summary>Ponte a prueba</summary><ol><li>¿Para qué sirve <code>labels = abs</code>?</li><li>¿Qué pasaría si apilas ambos grupos en positivo?</li></ol></details>
+</article>
+
+</div></div>
+</section>

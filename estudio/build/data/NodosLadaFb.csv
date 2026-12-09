@@ -1,0 +1,33 @@
+Id,Label,nombre,departamento,categoria,publicaciones,indegree,outdegree,degree
+R01,,Ana Torres,Ciberseguridad,Titular,45,0,8,8
+R02,,Luis Méndez,Ciberseguridad,Titular,39,1,4,5
+R03,,Carla Ruiz,Ciberseguridad,Asociado,22,1,3,4
+R04,,Jorge Salas,Ciberseguridad,Asociado,22,2,1,3
+R05,,Elena Vega,Ciberseguridad,Asociado,24,3,3,6
+R06,,Raúl Ortiz,Ciberseguridad,Posdoctorante,17,4,1,5
+R07,,Paola Núñez,Ciberseguridad,Doctorante,16,3,1,4
+R08,,Diego Rangel,Ciberseguridad,Doctorante,22,4,0,4
+R09,,Marta Ibarra,Inteligencia Artificial,Titular,43,0,7,7
+R10,,Sergio Luna,Inteligencia Artificial,Titular,41,1,6,7
+R11,,Lucía Campos,Inteligencia Artificial,Asociado,16,2,2,4
+R12,,Andrés Soto,Inteligencia Artificial,Asociado,23,2,3,5
+R13,,Valeria Paz,Inteligencia Artificial,Asociado,9,2,0,2
+R14,,Hugo Cerda,Inteligencia Artificial,Posdoctorante,8,2,0,2
+R15,,Irene Mora,Inteligencia Artificial,Doctorante,14,3,0,3
+R16,,Tomás Gil,Inteligencia Artificial,Doctorante,17,4,0,4
+R17,,Sofía Ramírez,Ciencia de Datos,Titular,33,3,2,5
+R18,,Iván Duarte,Ciencia de Datos,Titular,37,0,6,6
+R19,,Natalia Ríos,Ciencia de Datos,Asociado,15,2,0,2
+R20,,Óscar León,Ciencia de Datos,Asociado,14,1,2,3
+R21,,Fernanda Cruz,Ciencia de Datos,Asociado,17,2,2,4
+R22,,Pablo Aguirre,Ciencia de Datos,Posdoctorante,12,3,0,3
+R23,,Daniela Ochoa,Ciencia de Datos,Doctorante,9,1,0,1
+R24,,Emilio Fuentes,Ciencia de Datos,Doctorante,13,2,0,2
+R25,,Rosa Delgado,Arquitectura de Computadoras,Titular,34,1,4,5
+R26,,Martín Zavala,Arquitectura de Computadoras,Titular,39,2,3,5
+R27,,Alicia Bravo,Arquitectura de Computadoras,Asociado,13,1,1,2
+R28,,Gabriel Pineda,Arquitectura de Computadoras,Asociado,17,1,3,4
+R29,,Julia Reyes,Arquitectura de Computadoras,Asociado,17,1,1,2
+R30,,Ernesto Lara,Arquitectura de Computadoras,Posdoctorante,14,3,0,3
+R31,,Beatriz Solís,Arquitectura de Computadoras,Doctorante,20,4,0,4
+R32,,Ricardo Peña,Arquitectura de Computadoras,Doctorante,9,2,0,2

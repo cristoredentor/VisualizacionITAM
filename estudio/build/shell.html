@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visualización · Final — Plan de estudio</title>
+<style>
+{{STYLE}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <span class="brand">Viz · Final</span>
+    <nav class="tabs" role="tablist" aria-label="Secciones">
+      <button role="tab" id="tab-ruta" aria-controls="p-ruta" data-tab="ruta">Ruta</button>
+      <button role="tab" id="tab-temario" aria-controls="p-temario" data-tab="temario">Temario</button>
+      <button role="tab" id="tab-fund" aria-controls="p-fund" data-tab="fund">Percepción</button>
+      <button role="tab" id="tab-ggp" aria-controls="p-ggp" data-tab="ggp">ggplot2</button>
+      <button role="tab" id="tab-dist" aria-controls="p-dist" data-tab="dist">Distrib.</button>
+      <button role="tab" id="tab-red" aria-controls="p-red" data-tab="red">Redes</button>
+      <button role="tab" id="tab-geo" aria-controls="p-geo" data-tab="geo">Mapas</button>
+      <button role="tab" id="tab-inter" aria-controls="p-inter" data-tab="inter">Shiny</button>
+      <button role="tab" id="tab-lab" aria-controls="p-lab" data-tab="lab">Lab R</button>
+      <button role="tab" id="tab-test" aria-controls="p-test" data-tab="test">Pruébate</button>
+      <button role="tab" id="tab-metodo" aria-controls="p-metodo" data-tab="metodo">Método</button>
+      <button role="tab" id="tab-plan" aria-controls="p-plan" data-tab="plan">Plan</button>
+    </nav>
+    <a class="btn primary hoy" id="hoyBtn" href="#ruta">Continuar ▶</a>
+    <button class="theme" id="theme" aria-label="Cambiar tema claro u oscuro" title="Tema claro / oscuro"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+  </div>
+  <div class="gbar" title="Progreso del temario"><i id="gbar"></i></div>
+</header>
+
+<main>
+<!-- ================= RUTA ================= -->
+<section class="panel" id="p-ruta" role="tabpanel" aria-labelledby="tab-ruta">
+<div class="narrow">
+  <h1>Tu ruta</h1>
+  <p class="lead">La página te dice qué hacer y en qué orden: teoría, quiz, código en el Laboratorio y simulacros. Sigue el botón <b>Continuar</b>; puedes abrir cualquier paso cuando quieras.</p>
+  <div id="resumeBox"></div>
+  <div id="onbBox"></div>
+  <div class="next" id="nextCard">
+    <div class="txt"><div class="k">Siguiente paso</div><div class="big" id="nextTitle">…</div><p class="why" id="nextWhy"></p></div>
+    <div><button class="btn primary" id="nextGo" type="button">Empezar ▶</button><br><button class="link alt" id="nextAlt" type="button"></button></div>
+  </div>
+  <div class="stats" id="statsRow"></div>
+  <h2>El camino</h2>
+  <p style="color:var(--muted);font-size:15px">Un día por bloque. ✓ = hecho, ▶ = lo que toca. Un quiz cuenta como hecho al sacar 70 % o más; un reto de código, al pasar todas sus comprobaciones.</p>
+  <ol class="path" id="path"></ol>
+</div>
+</section>
+
+<!-- ================= PRUÉBATE ================= -->
+<section class="panel" id="p-test" role="tabpanel" aria-labelledby="tab-test">
+<div class="narrow">
+  <h1>Pruébate</h1>
+  <p class="lead">Preguntas tipo examen, aparte de la teoría: opción múltiple, relacionar, ordenar código (Parsons), completar, leer código y explicar. Una por pantalla, con retroalimentación inmediata (salvo en simulacros) y un enlace a la tarjeta de teoría cuando fallas. Lo práctico (escribir R) está en el <a href="#lab">Laboratorio</a>.</p>
+  <h2>Exámenes</h2>
+  <div class="cat" id="catExams"></div>
+  <h2>Quiz por bloque</h2>
+  <div class="cat" id="catBlocks"></div>
+  <h2>Dominio por concepto</h2>
+  <p style="color:var(--muted);font-size:15px">Según tus últimas respuestas. Toca un concepto para un quiz de 5 preguntas solo de él.</p>
+  <div class="heat" id="heat"></div>
+  <h2>Historial</h2>
+  <ul class="hist" id="hist"></ul>
+  <p style="margin-top:18px"><button class="link" id="resetQuiz" type="button" style="font-size:13px;color:var(--faint)">Borrar mis resultados de exámenes</button></p>
+</div>
+</section>
+
+<!-- ================= TEMARIO ================= -->
+<section class="panel" id="p-temario" role="tabpanel" aria-labelledby="tab-temario">
+<div class="narrow">
+  <h1>Temario</h1>
+  <p class="lead">Todo lo que entra al final, ordenado por lo que más se pregunta. El final es <b>práctico</b>: 7 preguntas de código (ggplot2, sf, Shiny y Tableau) que se califican también con la teoría de diseño. Empieza por el Nivel 1.</p>
+
+  <div class="today">
+    <div class="txt">
+      <div class="big" id="todayBig">Día 1 de 6</div>
+      <div class="sub" id="todaySub"></div>
+      <div class="bar" title="Temario dominado"><i id="todayBar"></i></div>
+    </div>
+    <a class="btn" href="#plan">Ver tareas de hoy</a>
+  </div>
+
+  <h2>Bloques</h2>
+  <p style="color:var(--muted);font-size:15px">Toca un bloque para ver sus subtemas.</p>
+  <ul class="syl" id="syl"></ul>
+
+  <h2>Cómo es el examen final</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Pregunta</th><th>Qué se pide</th><th>Bloque</th><th>Practica</th></tr>
+    <tr><td>1</td><td>Líneas + puntos por tecnología (mutate/across, pivot_longer)</td><td>ggplot2</td><td><a href="#lab" data-lab="f1">Reto F1</a></td></tr>
+    <tr><td>2</td><td>Áreas: penetración urbana vs rural desde 2017</td><td>ggplot2</td><td><a href="#lab" data-lab="f2">Reto F2</a></td></tr>
+    <tr><td>3</td><td>Barras por rango de edad en 2024</td><td>ggplot2</td><td><a href="#lab" data-lab="f3">Reto F3</a></td></tr>
+    <tr><td>4</td><td>Pirámide hombres/mujeres (barras divergentes + coord_flip)</td><td>Distribuciones</td><td><a href="#lab" data-lab="f4">Reto F4</a></td></tr>
+    <tr><td>5</td><td>Coropleta por entidad (st_read, left_join, cut, brewer)</td><td>Mapas</td><td><a href="#lab" data-lab="f5">Reto F5</a></td></tr>
+    <tr><td>6</td><td>Cuadro de mando en Shiny (fluidRow/column, selectInput, renderPlot)</td><td>Shiny</td><td><a href="#lab" data-lab="f6">Reto F6</a></td></tr>
+    <tr><td>7</td><td>Dashboard en Tableau: barras por categoría, cajas, dispersión y residuales</td><td>Tableau</td><td><a href="#lab" data-lab="f7a">F7a</a> · <a href="#lab" data-lab="f7b">F7b</a></td></tr>
+  </table></div>
+
+  <h2>Niveles de prioridad</h2>
+  <ul class="levels">
+    <li><span class="badge lvl1">Nivel 1</span><span class="t">Preguntado en el final o en un parcial, o necesario para el práctico. Tarjeta completa, reto de código y 2 repasos.</span><span class="m">~13 h</span></li>
+    <li><span class="badge lvl2">Nivel 2</span><span class="t">Aparece en presentaciones o prácticas, con poca o ninguna pregunta. Tarjeta y 1 repaso.</span><span class="m">~3 h</span></li>
+  </ul>
+
+  <details class="notes">
+    <summary>Para tener en cuenta</summary>
+    <ul>
+      <li>Fuentes: examen final pasado (7 preguntas prácticas), guía del Primer Parcial (teoría y práctico), solución del Tercer Parcial, presentaciones 0–10 y prácticas 1–10.</li>
+      <li>Los datos del Laboratorio (ENDUTIH, QoS, VentasTV) son <b>simulados</b> con la misma estructura que los del examen: sirven para practicar el código, no para citar cifras. Moore, la red LadaFb y el mapa de México son los archivos reales del curso (el mapa, simplificado).</li>
+      <li>En el final, además de que el código corra, cuentan las decisiones de diseño: títulos, ejes con unidades, orden de categorías ordinales, escala en cero, paleta según el tipo de dato.</li>
+      <li>Shiny y Leaflet no corren dentro de esta página; el Laboratorio revisa su estructura. Pruébalos también en RStudio.</li>
+    </ul>
+  </details>
+</div>
+</section>
+
+<!-- ================= BLOQUES DE TEORÍA ================= -->
+{{THEORY}}
+
+<!-- ================= LABORATORIO ================= -->
+<section class="panel" id="p-lab" role="tabpanel" aria-labelledby="tab-lab">
+  <div class="layout"><nav class="toc" id="labToc" aria-label="Retos de código"></nav><div class="content lab-content"><div class="toc-mobile" id="labTocM"></div>
+  <h2 class="block-title">Laboratorio de R</h2>
+  <p class="block-intro">Escribe y ejecuta R aquí mismo (R real compilado a WebAssembly con <a href="https://docs.r-wasm.org/webr/latest/" target="_blank" rel="noopener">webR</a>). Cada reto replica una pregunta de examen: escribe tu código, <b>Ejecuta</b> para ver la gráfica y <b>Comprueba</b> para que la página revise tu resultado. Intenta antes de ver pistas; la solución se desbloquea después de un intento.</p>
+  <div class="rstat" id="rStat"><span class="rdot" id="rDot"></span><span id="rMsg">R no iniciado. La primera vez descarga ~40 MB (luego queda en caché del navegador). Necesita internet.</span><button class="btn" id="rInit" type="button">Iniciar R</button></div>
+  <div class="simbar" id="simBar"></div>
+  <article class="labcard" id="labCard"></article>
+  </div></div>
+</section>
+
+<!-- ================= MÉTODO ================= -->
+<section class="panel" id="p-metodo" role="tabpanel" aria-labelledby="tab-metodo">
+<div class="narrow">
+  <h1>Método de estudio</h1>
+  <p class="lead">Cómo aprender código y retener teoría para un examen práctico, según la investigación en ciencia cognitiva y en enseñanza de la programación, y cómo lo aplica esta página.</p>
+
+  <div class="msec">
+    <h2>Cada sesión, en 6 pasos</h2>
+    <figure class="diagram"><svg viewBox="0 0 760 230" role="img" aria-label="Ciclo de sesión: pregunta de examen, tarjeta, predice y ejecuta, escribe desde cero, comprueba y corrige, repaso espaciado">
+      <defs><marker id="arr-met" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--accent)"/></marker></defs>
+      <g font-size="14" text-anchor="middle">
+        <rect x="10" y="30" width="160" height="64" rx="12" fill="var(--surface)" stroke="var(--border)"/><text x="90" y="56" fill="var(--ink)" font-weight="600">1. Pregunta</text><text x="90" y="76" fill="var(--muted)">de examen primero</text>
+        <rect x="210" y="30" width="160" height="64" rx="12" fill="var(--surface)" stroke="var(--border)"/><text x="290" y="56" fill="var(--ink)" font-weight="600">2. Tarjeta</text><text x="290" y="76" fill="var(--muted)">20–45 min</text>
+        <rect x="410" y="30" width="160" height="64" rx="12" fill="var(--surface)" stroke="var(--border)"/><text x="490" y="56" fill="var(--ink)" font-weight="600">3. Predice y corre</text><text x="490" y="76" fill="var(--muted)">el código modelo</text>
+        <rect x="590" y="30" width="160" height="64" rx="12" fill="var(--surface)" stroke="var(--border)"/><text x="670" y="56" fill="var(--ink)" font-weight="600">4. Escribe</text><text x="670" y="76" fill="var(--muted)">el reto sin ver</text>
+        <rect x="410" y="150" width="160" height="64" rx="12" fill="var(--surface)" stroke="var(--border)"/><text x="490" y="176" fill="var(--ink)" font-weight="600">5. Comprueba</text><text x="490" y="196" fill="var(--muted)">lee el error, corrige</text>
+        <rect x="110" y="150" width="200" height="64" rx="12" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/><text x="210" y="176" fill="var(--ink)" font-weight="600">6. Repaso espaciado</text><text x="210" y="196" fill="var(--muted)">quiz mezclado en 1–2 días</text>
+      </g>
+      <g stroke="var(--accent)" stroke-width="1.5" fill="none" marker-end="url(#arr-met)">
+        <path d="M170 62H206"/><path d="M370 62H406"/><path d="M570 62H586"/><path d="M670 94V182H574"/><path d="M410 182H314"/><path d="M110 182H60V98"/>
+      </g>
+      <text x="380" y="16" font-size="13" text-anchor="middle" fill="var(--muted)">Al menos la mitad del tiempo es producir (contestar, escribir código), no leer</text>
+    </svg><figcaption>Teoría → ejemplo resuelto → problema propio → retroalimentación inmediata → repaso espaciado y mezclado.</figcaption></figure>
+  </div>
+
+  <div class="msec">
+    <h2>Lo que dice la evidencia</h2>
+    <ul class="methods">
+      <li><div class="h"><b>1. Práctica de recuperación (testing effect)</b><span class="fit">Encaje 5/5</span></div>
+        <p class="use">Responder preguntas sin ver deja más memoria que releer. Un metaanálisis de estudios en aula (Yang et al., 2021) encontró un efecto de ~0.5 desviaciones estándar con quizzes. Aquí: Pruébate, Blurting y las preguntas «Ponte a prueba» de cada tarjeta.</p>
+        <div class="pc"><span>La técnica con más respaldo</span><span class="c">Se siente más difícil que releer</span><span>Revela lo que crees saber</span><span class="c">Necesita retroalimentación correcta</span></div></li>
+      <li><div class="h"><b>2. Repetición espaciada</b><span class="fit">Encaje 5/5</span></div>
+        <p class="use">Repartir los repasos rinde más que concentrarlos (Latimier et al., 2021: ~0.7 DE frente a práctica masiva). Aquí: cajas de Leitner (hoy → +1 día → +2 días → dominada) y el paso «Repaso espaciado» de la ruta.</p>
+        <div class="pc"><span>Evidencia muy alta</span><span class="c">Con 6 días los intervalos son cortos</span><span>Automático en la página</span><span class="c">Hay que volver cada día</span></div></li>
+      <li><div class="h"><b>3. Ejemplos resueltos → problemas incompletos → problemas propios</b><span class="fit">Encaje 5/5</span></div>
+        <p class="use">Para principiantes, estudiar un ejemplo resuelto y luego completar uno parcial reduce la carga cognitiva (Sweller; revisión de ejemplos resueltos en programación, ACM TOCE). Los <b>problemas de Parsons</b> (ordenar líneas de código) son un puente entre leer un ejemplo y escribir desde cero (Hou et al., 2023; Ericson et al., 2022). Aquí: «Código modelo» en las tarjetas → preguntas «Ordena» → retos con código inicial → simulacro desde cero.</p>
+        <div class="pc"><span>Ideal para sintaxis de ggplot y dplyr</span><span class="c">Copiar sin pensar no sirve</span><span>Menos frustración al empezar</span><span class="c">Hay que retirar la ayuda pronto</span></div></li>
+      <li><div class="h"><b>4. PRIMM: predice, ejecuta, investiga, modifica, crea</b><span class="fit">Encaje 4/5</span></div>
+        <p class="use">Antes de correr un código, escribe qué esperas ver; córrelo; investiga las diferencias; modifícalo (cambia bins, position, la paleta); luego crea uno propio (Sentance et al., 2019; revisión de pedagogía de Raspberry Pi Foundation). Aquí: las preguntas «¿Qué hace este código?» y la sugerencia de modificar en cada reto.</p>
+        <div class="pc"><span>Obliga a leer el código</span><span class="c">Evidencia sobre todo escolar</span><span>Conecta teoría y práctica</span><span class="c">Más lento que solo practicar</span></div></li>
+      <li><div class="h"><b>5. Práctica intercalada y deliberada</b><span class="fit">Encaje 4/5</span></div>
+        <p class="use">Mezclar tipos de problema enseña a <i>elegir</i> la técnica (¿barras o líneas?, ¿brewer o distiller?), que es justo lo que pide un examen; funciona mejor cuando los problemas se parecen y hay que discriminarlos (Rohrer y Taylor, 2007). La práctica deliberada se enfoca en lo que fallas, con retroalimentación inmediata. Aquí: Quiz mezclado, Repaso de errores y las comprobaciones automáticas del Laboratorio.</p>
+        <div class="pc"><span>Prepara para preguntas nuevas</span><span class="c">Evidencia menos uniforme</span><span>Ataca los huecos</span><span class="c">Se siente desordenado</span></div></li>
+      <li><div class="h"><b>6. Elaboración, autoexplicación y doble codificación</b><span class="fit">Encaje 4/5</span></div>
+        <p class="use">Explicar con tus palabras por qué funciona algo y combinar texto con diagramas mejora la comprensión (Weinstein, Madan y Sumeracki, 2018). Aquí: preguntas «Explica» con rúbrica (técnica Feynman) y los diagramas de cada tarjeta.</p>
+        <div class="pc"><span>Perfecta para preguntas abiertas</span><span class="c">Lenta</span><span>Une concepto y código</span><span class="c">Sin rúbrica puedes fijar errores</span></div></li>
+    </ul>
+    <p style="font-size:15px;color:var(--muted);margin-top:16px">Ninguna técnica funciona siempre igual: dependen del material y del tiempo (revisión 2023 «One size does not fit all»). Descartadas por poco útiles: subrayar, releer y resumir (Dunlosky et al., 2013). Regla de oro: no desvelarse; el último día solo repaso ligero y dormir 7–9 h.</p>
+  </div>
+
+  <div class="msec">
+    <h2>Cómo practicar código para que se quede</h2>
+    <ol class="tpl">
+      <li><b>Escribe, no copies.</b> Teclear el código modelo de memoria (aunque falles) fija más que pegarlo. Usa «Copiar» solo para comparar.</li>
+      <li><b>Predice antes de ejecutar.</b> «Esto dará 7 barras en orden alfabético». Si te sorprende, ahí hay algo que aprender.</li>
+      <li><b>Lee el error completo.</b> El 80 % dice exactamente qué falta: un objeto que no existe, un paréntesis, una columna mal escrita. Revisa <code>names(df)</code> y <code>str(df)</code> antes de graficar.</li>
+      <li><b>Construye por capas.</b> Primero <code>ggplot(df, aes(...)) + geom_*()</code> que funcione; luego labs, escalas y tema. Corre después de cada capa.</li>
+      <li><b>Modifica.</b> Cambia un parámetro (bins, position, palette, coord) y observa qué pasa. Es la «M» de PRIMM.</li>
+      <li><b>Repite desde cero al día siguiente.</b> Vuelve a hacer el reto con el editor vacío (botón «Reiniciar» y borra todo). Si sale en menos de 10 minutos, lo dominas.</li>
+      <li><b>Arma tu acordeón mental de patrones</b>: leer → limpiar (trimws, as.integer) → transformar (filter, mutate, group_by + summarise, pivot_longer) → graficar → etiquetar.</li>
+    </ol>
+  </div>
+
+  <div class="msec">
+    <h2>Cómo está hecha cada tarjeta</h2>
+    <ol class="tpl">
+      <li><b>En una frase:</b> qué es y su idea clave.</li>
+      <li><b>Diagrama y pasos numerados</b> (con el código de R que corresponde).</li>
+      <li><b>¿Por qué existe?</b> El problema que resuelve.</li>
+      <li><b>Costos y trampas:</b> errores típicos de examen, incluidos los del final pasado.</li>
+      <li><b>Respuesta o código modelo:</b> como lo pediría el examen.</li>
+      <li><b>Ponte a prueba:</b> responde antes de abrir y vuelve al día siguiente.</li>
+    </ol>
+  </div>
+
+  <div class="msec">
+    <h2>Cómo te ayuda a mantener la motivación</h2>
+    <div class="tablewrap"><table>
+      <tr><th>Técnica</th><th>En la página</th><th>Evidencia</th></tr>
+      <tr><td>Planes «si… entonces»</td><td>Plan de hoy, en Plan</td><td>Gollwitzer y Sheeran 2006</td></tr>
+      <tr><td>Ver el avance</td><td>Barra arriba, por bloque y por día</td><td>Kivetz 2006 (goal-gradient)</td></tr>
+      <tr><td>Pequeñas victorias</td><td>Retos cortos con ✓ inmediato</td><td>Amabile y Kramer</td></tr>
+      <tr><td>Fecha límite visible</td><td>Cuenta regresiva y meta de cada día</td><td>Ariely y Wertenbroch 2002</td></tr>
+      <tr><td>Empezar de nuevo sin culpa</td><td>Un botón trae lo pendiente a hoy</td><td>Dai, Milkman y Riis 2014</td></tr>
+      <tr><td>Recompensa ligada</td><td>Se desbloquea al 80 % del día</td><td>Milkman 2014</td></tr>
+    </table></div>
+  </div>
+
+  <div class="msec">
+    <h2>Fuentes</h2>
+    <ul class="wins" style="font-size:14px">
+      <li><a href="https://cognitiveresearchjournal.springeropen.com/articles/10.1186/s41235-017-0087-y" target="_blank" rel="noopener">Weinstein, Madan y Sumeracki (2018). Teaching the science of learning. Cognitive Research.</a></li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10950551" target="_blank" rel="noopener">Revisión 2023: «One size does not fit all» (límites de las técnicas de estudio).</a></li>
+      <li><a href="https://learninglab.psych.purdue.edu/downloads/2024/2024_Karpicke_ODay_Oxford_Handbook.pdf" target="_blank" rel="noopener">Karpicke y O'Day (2024). Práctica de recuperación, Oxford Handbook.</a></li>
+      <li><a href="https://arxiv.org/abs/2311.18115" target="_blank" rel="noopener">Hou et al. (2023). Parsons problems como andamiaje entre ejemplos resueltos y escribir código.</a></li>
+      <li><a href="https://acris.aalto.fi/ws/portalfiles/portal/131069230/Parsons_Problems_and_Beyond_-_Systematic_Literature_Review_and_Empirical_Study_Designs_.pdf" target="_blank" rel="noopener">Ericson et al. (2022). Parsons Problems and Beyond: revisión sistemática.</a></li>
+      <li><a href="https://doi.org/10.1145/3560266" target="_blank" rel="noopener">Revisión de ejemplos resueltos en programación (ACM TOCE).</a></li>
+      <li><a href="https://www.raspberrypi.org/app/uploads/2021/11/Teaching-programming-in-schools-pedagogy-review-Raspberry-Pi-Foundation.pdf" target="_blank" rel="noopener">Raspberry Pi Foundation (2021). Teaching programming: pedagogy review (PRIMM, Parsons, ejemplos resueltos).</a></li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<!-- ================= PLAN ================= -->
+<section class="panel" id="p-plan" role="tabpanel" aria-labelledby="tab-plan">
+  <h1>Plan</h1>
+  <p class="lead" id="planLead"></p>
+  <div class="cal" id="cal" role="list"></div>
+  <div class="plan-grid">
+    <div>
+      <div id="fresh"></div>
+      <h2 id="dayTitle">Tareas</h2>
+      <div class="bar"><i id="dayBar"></i></div>
+      <p class="daymeta" id="dayMsg"></p>
+      <ul class="tasks" id="taskList"></ul>
+      <form class="addtask" id="addTask"><input id="newTask" placeholder="Agregar una tarea…" aria-label="Nueva tarea"><input id="newMin" class="mins" type="number" min="5" step="5" value="25" aria-label="Minutos"><button class="btn primary" type="submit">Agregar</button></form>
+      <p style="font-size:13px;color:var(--faint);margin:10px 0 0">Pasa el cursor sobre una tarea para ver sus acciones: ▶ hacerla ahora · ⏱ temporizador · ↗ mover a hoy · ✕ quitar. <button class="link" id="restore" type="button" style="font-size:13px;min-height:0;padding:0">Restaurar tareas quitadas</button></p>
+    </div>
+    <div class="side">
+      <section>
+        <h3>Temporizador</h3>
+        <div id="timerTask" style="color:var(--muted);font-size:14px">Sin tarea elegida</div>
+        <div class="timer" id="timer" aria-live="polite">25:00</div>
+        <div class="timer-btns">
+          <button class="btn primary" id="tStart" type="button">Iniciar</button>
+          <button class="link" data-mins="25" type="button">25 min</button>
+          <button class="link" data-mins="50" type="button">50 min</button>
+          <button class="link" id="tReset" type="button">Reiniciar</button>
+        </div>
+        <p style="font-size:13px;color:var(--faint);margin:8px 0 0">Al terminar: 3 min de blurting. Descansa lo que necesites.</p>
+      </section>
+      <section>
+        <h3>Plan de hoy</h3>
+        <label class="field"><span>Si… entonces… (tu obstáculo y qué harás)</span><input data-woop="p" placeholder="Si me atoro con un error de R, entonces leo el mensaje completo y reviso names(df)"></label>
+        <details>
+          <summary style="font-size:15px;color:var(--muted)">Completar WOOP (deseo, resultado, obstáculo)</summary>
+          <label class="field"><span>Deseo para hoy</span><input data-woop="w" placeholder="Hacer la coropleta sin ver la solución"></label>
+          <label class="field"><span>Mejor resultado</span><input data-woop="o" placeholder="Las 7 preguntas del final en menos de 2 h"></label>
+          <label class="field"><span>Obstáculo interno principal</span><input data-woop="b" placeholder="Me distraigo con el celular"></label>
+        </details>
+      </section>
+      <section class="reward" id="rewardBox">
+        <h3>Mi recompensa de hoy</h3>
+        <label class="field"><span id="rewardHint">Se desbloquea al 80 % del día</span><input id="reward" placeholder="Un capítulo de mi serie, salir a caminar…"></label>
+      </section>
+      <section>
+        <h3>Logros</h3>
+        <label class="field"><span>Una línea: ¿qué lograste hoy?</span><input id="winInput" maxlength="160"></label>
+        <ul class="wins" id="winsList"></ul>
+      </section>
+      <section>
+        <h3>Lo que ya domino</h3>
+        <ul class="wins" id="masteredList"></ul>
+      </section>
+      <section>
+        <h3>Fechas</h3>
+        <div class="dates">
+          <label>Día 1 del plan<input type="date" id="startDate"></label>
+          <label>Examen<input type="datetime-local" id="examDate"></label>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{{APP}}
+</script>
+<script type="application/json" id="bank">{{BANK}}</script>
+<script>
+{{ENGINE}}
+</script>
+<script type="application/json" id="labs">{{LABS}}</script>
+<script type="application/json" id="labdata">{{DATA}}</script>
+<script type="text/plain" id="labhelpers">{{HELPERS}}</script>
+<script>
+{{LABJS}}
+</script>
+</body>
+</html>
